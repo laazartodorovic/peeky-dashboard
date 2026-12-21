@@ -1,0 +1,251 @@
+/*
+  The Brand page's open board (see open-board.tsx): it breaks out of the page's 550px column, centred
+  on the screen, and stays clear of the sidebar. No box inside a box, no tiny uppercase labels, no
+  separators; the stickers keep their colour pairs.
+*/
+
+/* ───────── Shared ───────── */
+html[data-dir="peeky"] .el-page.el-br {
+  --bleed: 100%;
+}
+@media (min-width: 1024px) {
+  html[data-dir="peeky"] .el-page.el-br {
+    --bleed: max(100%, min(880px, calc(100vw - 536px)));
+  }
+}
+html[data-dir="peeky"] .el-bv {
+  /* Every sticker's size times this, so the wide heroes keep their composition on smaller windows */
+  --k: 1;
+  display: flex;
+  flex-direction: column;
+  /* The same step as between sections on every other page */
+  gap: 48px;
+}
+@media (max-width: 1379px) {
+  html[data-dir="peeky"] .el-bv {
+    --k: 0.84;
+  }
+}
+@media (max-width: 1023px) {
+  html[data-dir="peeky"] .el-bv {
+    --k: 0.6;
+  }
+}
+html[data-dir="peeky"] .el-bv-wide {
+  width: var(--bleed);
+  max-width: none;
+  margin-left: calc((100% - var(--bleed)) / 2);
+}
+html[data-dir="peeky"] .el-bv-plate {
+  position: relative;
+}
+/* Where a sticker lies on its plate, and how big it is next to the others (open-board.tsx) */
+html[data-dir="peeky"] .el-bv-plate > .el-bb-item {
+  left: var(--x);
+  top: var(--y);
+  scale: var(--size, 1);
+  transform-origin: 0 0;
+}
+html[data-dir="peeky"] .el-bv .el-bb-item > .el-peel > * {
+  zoom: calc(var(--bz, 0.86) * var(--k));
+}
+html[data-dir="peeky"] .el-bv .el-bb-item.is-small > .el-peel > * {
+  zoom: calc(var(--bz-small, 0.73) * var(--k));
+}
+html[data-dir="peeky"] .el-bv [data-key="promise"] > .el-peel > * {
+  zoom: calc(var(--bz, 0.86) * var(--fit) * var(--k));
+}
+/* A long tagline runs over two or three even lines (its size, --fit, is set in open-board.tsx) */
+html[data-dir="peeky"] .el-bv.is-long-tag .el-bc-lettering {
+  width: max-content;
+  max-width: calc(252px / var(--fit, 1));
+  white-space: normal;
+  text-wrap: balance;
+}
+/* A sticker keeps its tilt until it is pointed at, then straightens */
+html[data-dir="peeky"] .el-bv .el-bc-stickers-s {
+  rotate: var(--tilt, 0deg);
+}
+html[data-dir="peeky"] .el-bv .el-bb-item:hover .el-bc-stickers-s {
+  rotate: 0deg;
+}
+html[data-dir="peeky"] .el-bv-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+html[data-dir="peeky"] .el-bv-flow > .el-bb-item {
+  position: relative;
+  display: flex;
+}
+/* The brand's favicon, bare, and its name */
+html[data-dir="peeky"] .el-bv-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 16px/22px var(--el-sans);
+  letter-spacing: -0.01em;
+  color: var(--el-ink);
+}
+
+/* ───────── 01 Open board: no grey, no dots, 60% wider, the stickers a fifth bigger ───────── */
+html[data-dir="peeky"] .el-bv-open {
+  --bleed-open: 100%;
+}
+/* From a tablet up the board is always 1040px times --k, and every sticker is drawn times --k too, so the
+   whole composition shrinks as one: full size on a 16" (1728px), a tenth smaller on a 14" (1512px), and in
+   steps below that so it never reaches under the sidebar (at most the screen less 536px wide). A tablet has
+   no sidebar, so there it only has to fit the screen. */
+@media (min-width: 641px) {
+  html[data-dir="peeky"] .el-bv.el-bv-open { --k: 0.56; }
+}
+@media (min-width: 768px) {
+  html[data-dir="peeky"] .el-bv.el-bv-open { --k: 0.66; }
+}
+@media (min-width: 900px) {
+  html[data-dir="peeky"] .el-bv.el-bv-open { --k: 0.76; }
+}
+@media (min-width: 1024px) {
+  html[data-dir="peeky"] .el-bv.el-bv-open { --k: 0.46; }
+}
+@media (min-width: 1140px) {
+  html[data-dir="peeky"] .el-bv.el-bv-open { --k: 0.58; }
+}
+@media (min-width: 1260px) {
+  html[data-dir="peeky"] .el-bv.el-bv-open { --k: 0.68; }
+}
+@media (min-width: 1380px) {
+  html[data-dir="peeky"] .el-bv.el-bv-open { --k: 0.8; }
+}
+@media (min-width: 1500px) {
+  html[data-dir="peeky"] .el-bv.el-bv-open { --k: 0.9; }
+}
+@media (min-width: 1680px) {
+  html[data-dir="peeky"] .el-bv.el-bv-open { --k: 1; }
+}
+html[data-dir="peeky"] .el-bv-open .el-bv-open-board {
+  --bz: calc(0.86 * 1.2);
+  --bz-small: calc(0.73 * 1.2);
+  width: var(--bleed-open);
+  margin-left: calc((100% - var(--bleed-open)) / 2);
+  aspect-ratio: 1040 / 440;
+}
+@media (min-width: 641px) {
+  html[data-dir="peeky"] .el-bv-open {
+    --bleed-open: calc(1040px * var(--k));
+  }
+}
+/* On a laptop or wider the board lies halfway between the middle of the screen and the middle of the room
+   beside the sidebar: in the middle of the screen it looks pushed to the left, the sidebar being part of the
+   picture. The sidebar is 244px, so that is 61px right of the screen's middle, less on a smaller board. Its
+   left edge is measured from the column's text edge (the sidebar, the column's own margin, then its 24px
+   padding), because the column hugs the sidebar on narrow laptops. */
+@media (min-width: 1024px) {
+  html[data-dir="peeky"] .el-bv-open .el-bv-open-board {
+    margin-left: calc(50vw + 61px * var(--k) - var(--bleed-open) / 2 - (244px + max(0px, (100vw - 598px) / 2 - 244px) + 24px));
+  }
+}
+/* Only a few stickers: side by side in the middle of the board, each at its own size */
+@media (min-width: 641px) {
+  html[data-dir="peeky"] .el-bv-open .el-bv-open-board.is-few {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(36px * var(--k)) calc(52px * var(--k));
+    aspect-ratio: auto;
+    padding: calc(20px * var(--k)) 0;
+  }
+  html[data-dir="peeky"] .el-bv-open-board.is-few > .el-bb-item {
+    position: relative;
+    top: auto;
+    left: auto;
+    display: flex;
+    flex: none;
+    scale: none;
+  }
+  html[data-dir="peeky"] .el-bv-open-board.is-few .el-bb-item > .el-peel > * {
+    zoom: calc(var(--bz) * var(--size) * var(--k));
+  }
+  html[data-dir="peeky"] .el-bv-open-board.is-few .el-bb-item.is-small > .el-peel > * {
+    zoom: calc(var(--bz-small) * 1.3 * var(--k));
+  }
+  html[data-dir="peeky"] .el-bv-open-board.is-few [data-key="promise"] > .el-peel > * {
+    zoom: calc(var(--bz) * var(--fit) * var(--size) * var(--k));
+  }
+}
+/* Flat: no shadow under the stickers, at rest or pointed at; a light one only while one is carried */
+html[data-dir="peeky"] .el-bv-open-board .el-bc-stickers-s,
+html[data-dir="peeky"] .el-bv-open-board .el-peel:hover .el-bc-stickers-s {
+  filter: none;
+}
+
+/* A finger on a sticker can still scroll the page up and down; pulled sideways, the sticker comes along */
+@media (pointer: coarse) {
+  html[data-dir="peeky"] .el-bv-open-board .el-peel {
+    touch-action: pan-y;
+  }
+}
+
+/* ───────── The board on a phone ───────── */
+/* The wide composition has no room here, so the stickers lie in short centred rows instead: the tagline, the
+   proof, who it is for, the prices, the ribbon. Each is drawn at its own --p times --k, a little off its row
+   (--dx, --dy), so it still looks stuck on by hand; none covers another and none leaves the screen. */
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-bv.el-bv-open { --k: 0.86; }
+  html[data-dir="peeky"] .el-bv-open .el-bv-open-board {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 10px;
+    aspect-ratio: auto;
+    overflow-x: clip;
+  }
+  html[data-dir="peeky"] .el-bv-open-board > .el-bb-item {
+    --p: 0.85;
+    position: relative;
+    top: auto;
+    left: auto;
+    display: flex;
+    flex: none;
+    max-width: 100%;
+    scale: none;
+    translate: var(--dx, 0) var(--dy, 0);
+  }
+  html[data-dir="peeky"] .el-bv-open-board .el-bb-item > .el-peel > * {
+    zoom: calc(var(--bz) * var(--p) * var(--k));
+  }
+  html[data-dir="peeky"] .el-bv-open-board .el-bb-item.is-small > .el-peel > * {
+    zoom: calc(var(--bz-small) * var(--p) * var(--k));
+  }
+  html[data-dir="peeky"] .el-bv-open-board [data-key="promise"] > .el-peel > * {
+    zoom: calc(var(--bz) * var(--fit) * var(--p) * var(--k));
+  }
+  html[data-dir="peeky"] .el-bv-open-board > [data-key="promise"] { --p: 1.1; order: 1; }
+  html[data-dir="peeky"] .is-long-tag .el-bv-open-board > [data-key="promise"] { --p: 1.2; margin-bottom: 4px; }
+  html[data-dir="peeky"] .is-long-tag .el-bc-lettering { text-align: center; }
+  html[data-dir="peeky"] .el-bv-open-board > [data-key="figure"] { --p: 0.88; order: 2; }
+  html[data-dir="peeky"] .el-bv-open-board > [data-key="rating"] { --p: 0.86; --dy: 4px; order: 3; }
+  html[data-dir="peeky"] .el-bv-open-board > [data-key="who-1"] { --dy: -6px; order: 4; }
+  html[data-dir="peeky"] .el-bv-open-board > [data-key="who-0"] { --dy: 6px; order: 5; }
+  html[data-dir="peeky"] .el-bv-open-board > [data-key="figure-2"] { --p: 0.8; order: 6; }
+  html[data-dir="peeky"] .el-bv-open-board > [data-key="who-2"] { --p: 0.8; order: 7; }
+  html[data-dir="peeky"] .el-bv-open-board > [data-key="who-3"] { order: 8; }
+  html[data-dir="peeky"] .el-bv-open-board > [data-key="sales"] { --p: 0.74; --dy: 6px; order: 9; }
+  html[data-dir="peeky"] .el-bv-open-board > [data-key^="price-"] { --p: 0.7; order: 10; }
+  html[data-dir="peeky"] .el-bv-open-board > [data-key="price-1"] { --dy: 7px; }
+  html[data-dir="peeky"] .el-bv-open-board > [data-key="promise-rest"] { --p: 0.92; --dy: 4px; order: 11; }
+}
+@media (min-width: 360px) and (max-width: 640px) {
+  html[data-dir="peeky"] .el-bv.el-bv-open { --k: 0.96; }
+}
+@media (min-width: 375px) and (max-width: 640px) {
+  html[data-dir="peeky"] .el-bv.el-bv-open { --k: 1; }
+}
+@media (min-width: 390px) and (max-width: 640px) {
+  html[data-dir="peeky"] .el-bv.el-bv-open { --k: 1.08; }
+}
+@media (min-width: 430px) and (max-width: 640px) {
+  html[data-dir="peeky"] .el-bv.el-bv-open { --k: 1.18; }
+}

@@ -1,0 +1,75 @@
+/* The format and concept pages' shared pieces (see detail-kit.tsx). */
+
+/* The ad tile: a size container the ad covers, or sits whole in over its own picture blurred. No line and no shadow round it */
+html[data-dir="peeky"] .el-at {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 16px;
+  background: var(--el-fill);
+  container-type: size;
+}
+html[data-dir="peeky"] .el-at-cover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  /* 2px over the tile, so no sliver of its ground shows at an edge */
+  width: calc(max(100cqw, 100cqh * var(--r, 0.8)) + 2px);
+  height: auto;
+  max-width: none;
+  border-radius: 0;
+  background: none;
+  translate: -50% -50%;
+}
+html[data-dir="peeky"] .el-at-cover.is-blur {
+  scale: 1.35;
+  filter: blur(18px) saturate(1.35) brightness(0.92);
+}
+html[data-dir="peeky"] .el-at-slot {
+  position: absolute;
+  inset: 7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+html[data-dir="peeky"] .el-at-fit {
+  width: min(100cqw, 100cqh * var(--r, 0.8));
+  height: auto;
+  max-width: none;
+  max-height: none;
+  border-radius: 8px;
+}
+
+/* A section heading */
+html[data-dir="peeky"] .el-kit-head {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+html[data-dir="peeky"] .el-kit-h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+html[data-dir="peeky"] .el-kit-h2 .el-count {
+  margin: 0;
+}
+html[data-dir="peeky"] .el-kit-num {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--el-ink);
+  font-family: var(--lt-funnel), var(--el-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+}

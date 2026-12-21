@@ -1,0 +1,389 @@
+/*
+  The Brand board's stickers (see elements.tsx): flat die-cut stickers, a shadow that follows
+  their shape, and the peel that lifts them off and sticks them down.
+  The board lays them out (layouts.css).
+*/
+
+/* ───────── The sheet's colours: the swatches in theme.css, in pairs (a dark ground with a pale
+   tint of its own hue, a light one with near-black), each sticker outlined in a lighter tone of its own ───────── */
+html[data-dir="peeky"] .el-bc-show {
+  --cut: #fff;
+  --edge: 34%;
+  --k-number: var(--el-sw-forest);
+  --k-number-ink: var(--el-sw-mint-ink);
+  --k-badge: var(--el-sw-lime);
+  --k-badge-ink: var(--el-sw-navy);
+  --allo: "Allo", var(--el-font, system-ui), sans-serif;
+}
+
+/* ───────── A sticker ───────── */
+html[data-dir="peeky"] .el-bc-stickers-s {
+  position: relative;
+  max-width: 100%;
+  flex: none;
+  outline: none;
+  filter: drop-shadow(0 1px 1px rgb(var(--el-shade-2) / 0.16)) drop-shadow(0 7px 12px rgb(var(--el-shade-2) / 0.12));
+  transition:
+    translate 600ms cubic-bezier(0.3, 1.35, 0.5, 1),
+    rotate 560ms cubic-bezier(0.3, 1.6, 0.5, 1),
+    scale 260ms var(--el-ease),
+    filter 260ms var(--el-ease);
+}
+html[data-dir="peeky"] .el-bc-stickers-s:focus-visible {
+  outline: 2px solid oklch(68.5% 0.169 237.323);
+  outline-offset: 6px;
+  border-radius: 16px;
+}
+
+/* ───────── Peel: pointed at it lifts, pulled it peels up and follows the hand ───────── */
+html[data-dir="peeky"] .el-peel {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  max-width: 100%;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  /* Dropped, or put back: it settles with a little give */
+  transition: translate 520ms cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+html[data-dir="peeky"] .el-peel .el-bc-stickers-s {
+  transition:
+    rotate 560ms cubic-bezier(0.3, 1.6, 0.5, 1),
+    scale 260ms var(--el-ease),
+    filter 260ms var(--el-ease);
+}
+html[data-dir="peeky"] .el-peel:hover .el-bc-stickers-s {
+  scale: 1.04;
+  filter: drop-shadow(0 2px 2px rgb(var(--el-shade-2) / 0.16)) drop-shadow(0 12px 18px rgb(var(--el-shade-2) / 0.16));
+}
+html[data-dir="peeky"] .el-peel.is-carried {
+  z-index: 8;
+  cursor: grabbing;
+  /* It follows the hand at once */
+  transition: none;
+}
+html[data-dir="peeky"] .el-bc-show .el-peel.is-carried .el-bc-stickers-s {
+  rotate: 0deg;
+  scale: 1.09;
+  filter: drop-shadow(0 4px 5px rgb(var(--el-shade-2) / 0.16)) drop-shadow(0 26px 30px rgb(var(--el-shade-2) / 0.24));
+  transition:
+    rotate 220ms var(--el-ease),
+    scale 200ms var(--el-ease),
+    filter 200ms var(--el-ease);
+}
+html[data-dir="peeky"] .el-peel:focus-visible {
+  outline: 2px solid oklch(68.5% 0.169 237.323);
+  outline-offset: 6px;
+  border-radius: 16px;
+}
+
+/* Words in a box are measured by their letters, not their line height: trimmed to the capitals
+   above and the baseline below, so a box's padding reads the same on every side */
+html[data-dir="peeky"]
+  :is(
+    .el-bc-number-lead,
+    .el-bc-number-big,
+    .el-bc-number-cap,
+    .el-bc-price.is-card > *,
+    .el-bc-coin > *,
+    .el-bc-who-words,
+    .el-bc-ribbon,
+    .el-bc-sales
+  ) {
+  text-box: trim-both cap alphabetic;
+}
+
+/* ───────── Proof: a big-number sticker, and a round badge with words round its edge ───────── */
+html[data-dir="peeky"] .el-bc-stickers-s.is-number {
+  --cut: color-mix(in srgb, var(--k-number) var(--edge), #fff);
+  width: 172px;
+  border-radius: 22px;
+  background: var(--cut);
+  padding: 5px;
+}
+html[data-dir="peeky"] .el-bc-number {
+  display: flex;
+  flex-direction: column;
+  border-radius: 17px;
+  background: var(--k-number);
+  padding: 14px;
+  color: var(--k-number-ink);
+}
+html[data-dir="peeky"] .el-bc-number-big {
+  font: var(--bt-figure);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+html[data-dir="peeky"] .el-bc-number-big.is-tight {
+  font-size: 31px;
+}
+html[data-dir="peeky"] .el-bc-number-lead {
+  margin-bottom: 9px;
+  font: var(--bt-sticker-small);
+}
+html[data-dir="peeky"] .el-bc-number-cap {
+  margin-top: 9px;
+  font: var(--bt-sticker);
+}
+html[data-dir="peeky"] .el-bc-stickers-s.is-badge {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+}
+html[data-dir="peeky"] .el-bc-round {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+html[data-dir="peeky"] .el-bc-round .is-face {
+  fill: var(--k-badge);
+  stroke: color-mix(in srgb, var(--k-badge) var(--edge), #fff);
+  stroke-linejoin: round;
+  stroke-width: 8;
+  paint-order: stroke;
+}
+html[data-dir="peeky"] .el-bc-round-ring {
+  font-size: 9px;
+  font-weight: 700;
+  fill: var(--k-badge-ink);
+}
+html[data-dir="peeky"] .el-bc-round-big {
+  font-family: var(--allo);
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  fill: var(--k-badge-ink);
+}
+
+/* ───────── Who it is for, a figure as a coin, and the promise in letters ───────── */
+/* Who it is for: a pill each, a mark and the words, each in its own colour */
+html[data-dir="peeky"] .el-bc-stickers-s.is-who {
+  --cut: color-mix(in srgb, var(--who) var(--edge), #fff);
+  border-radius: 999px;
+  background: var(--cut);
+  padding: 5px;
+}
+html[data-dir="peeky"] .el-bc-stickers-s.is-who.is-tone-0 {
+  --who: var(--el-sw-sky);
+  --who-ink: var(--el-sw-ink);
+}
+html[data-dir="peeky"] .el-bc-stickers-s.is-who.is-tone-1 {
+  --who: var(--el-sw-orange);
+  --who-ink: var(--el-sw-ink);
+}
+html[data-dir="peeky"] .el-bc-stickers-s.is-who.is-tone-2 {
+  --who: var(--el-sw-orchid);
+  --who-ink: var(--el-sw-ink);
+}
+html[data-dir="peeky"] .el-bc-stickers-s.is-who.is-tone-3 {
+  --who: var(--el-sw-lime);
+  --who-ink: var(--el-sw-navy);
+}
+html[data-dir="peeky"] .el-bc-who {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  background: var(--who);
+  padding: 10px 18px 10px 13px;
+  font: var(--bt-figure-s);
+  font-size: 19px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--who-ink);
+}
+html[data-dir="peeky"] .el-bc-who-mark {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: currentColor;
+}
+
+/* A figure as a coin: round, the number big, what it counts under it */
+html[data-dir="peeky"] .el-bc-stickers-s.is-coin {
+  --cut: color-mix(in srgb, var(--el-sw-blue) var(--edge), #fff);
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: var(--cut);
+  padding: 5px;
+}
+html[data-dir="peeky"] .el-bc-coin {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--el-sw-blue);
+  color: var(--el-sw-paper);
+  text-align: center;
+}
+html[data-dir="peeky"] .el-bc-coin-big {
+  font: var(--bt-figure);
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: -0.03em;
+}
+html[data-dir="peeky"] .el-bc-coin-big.is-tight {
+  font-size: 25px;
+}
+html[data-dir="peeky"] .el-bc-coin-lead {
+  margin-bottom: 7px;
+  font: var(--bt-sticker-small);
+  opacity: 0.85;
+}
+html[data-dir="peeky"] .el-bc-coin-cap {
+  margin-top: 7px;
+  font: var(--bt-sticker);
+}
+
+/* A tagline in die-cut letters: the words themselves are the sticker, a white edge round each letter */
+html[data-dir="peeky"] .el-bc-stickers-s.is-lettering {
+  filter: drop-shadow(0 1px 1px rgb(var(--el-shade-2) / 0.18)) drop-shadow(0 6px 10px rgb(var(--el-shade-2) / 0.14));
+}
+html[data-dir="peeky"] .el-bc-lettering {
+  display: block;
+  font: var(--bt-figure);
+  font-size: 54px;
+  line-height: 58px;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  color: var(--el-sw-violet);
+  -webkit-text-stroke: 12px #fff;
+  paint-order: stroke fill;
+}
+/* The rest of the tagline as a ribbon */
+html[data-dir="peeky"] .el-bc-stickers-s.is-ribbon {
+  --cut: color-mix(in srgb, var(--el-sw-navy) var(--edge), #fff);
+  border-radius: 12px;
+  background: var(--cut);
+  padding: 4px;
+}
+html[data-dir="peeky"] .el-bc-ribbon {
+  display: block;
+  border-radius: 9px;
+  background: var(--el-sw-navy);
+  padding: 14px;
+  font: var(--bt-figure-s);
+  font-size: 18px;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--el-sw-ice);
+}
+
+/* The plan sold through sales, as a small tag */
+html[data-dir="peeky"] .el-bc-stickers-s.is-sales {
+  --cut: color-mix(in srgb, var(--el-sw-peri) var(--edge), #fff);
+  border-radius: 999px;
+  background: var(--cut);
+  padding: 4px;
+}
+html[data-dir="peeky"] .el-bc-sales {
+  display: block;
+  border-radius: 999px;
+  background: var(--el-sw-peri);
+  padding: 11px 14px;
+  font: var(--bt-sticker);
+  font-weight: 550;
+  white-space: nowrap;
+  color: var(--el-sw-peri-ink);
+}
+html[data-dir="peeky"] .el-bc-sales b {
+  font-weight: 750;
+}
+
+/* ───────── Offer: a price card per plan ───────── */
+html[data-dir="peeky"] .el-bc-stickers-s.is-price {
+  --cut: color-mix(in srgb, var(--price) var(--edge), #fff);
+  width: 112px;
+  border-radius: 24px;
+  background: var(--cut);
+  padding: 5px;
+}
+html[data-dir="peeky"] .el-bc-stickers-s.is-price.is-tone-0 {
+  --price: var(--el-sw-mint);
+  --price-ink: var(--el-sw-ink);
+}
+html[data-dir="peeky"] .el-bc-stickers-s.is-price.is-tone-1 {
+  --price: var(--el-sw-raspberry);
+  --price-ink: var(--el-sw-raspberry-ink);
+}
+/* A price card in its three slots: the plan, the price with what it is per, one short line, all alike */
+html[data-dir="peeky"] .el-bc-stickers-s.is-price:has(.is-card) {
+  width: 132px;
+}
+/* The card is as tall as its three lines, no room left under them */
+html[data-dir="peeky"] .el-bc-price.is-card {
+  min-height: 0;
+  gap: 0;
+  padding: 14px;
+}
+html[data-dir="peeky"] .el-bc-price.is-card .el-bc-price-big {
+  margin: 13px 0 11px;
+  font-size: 34px;
+  line-height: 36px;
+  white-space: nowrap;
+}
+html[data-dir="peeky"] .el-bc-price.is-card .el-bc-price-big.is-tight {
+  font-size: 27px;
+}
+html[data-dir="peeky"] .el-bc-price.is-card .el-bc-price-per {
+  margin-top: 0;
+  white-space: nowrap;
+}
+html[data-dir="peeky"] .el-bc-price-unit {
+  margin-left: 2px;
+  font: var(--bt-sticker);
+  letter-spacing: 0;
+  opacity: 0.8;
+}
+html[data-dir="peeky"] .el-bc-stickers-s.is-price.is-tone-3 {
+  --price: var(--el-sw-orchid);
+  --price-ink: var(--el-sw-ink);
+}
+html[data-dir="peeky"] .el-bc-stickers-s.is-price.is-tone-2 {
+  --price: var(--el-sw-lemon);
+  --price-ink: var(--el-sw-ink);
+}
+html[data-dir="peeky"] .el-bc-price {
+  display: flex;
+  min-height: 132px;
+  flex-direction: column;
+  border-radius: 19px;
+  background: var(--price);
+  padding: 13px 13px 14px;
+  color: var(--price-ink);
+}
+html[data-dir="peeky"] .el-bc-price-plan {
+  font: var(--bt-sticker);
+}
+html[data-dir="peeky"] .el-bc-price-big {
+  font: var(--bt-figure);
+  letter-spacing: -0.035em;
+  margin-top: auto;
+  font-variant-numeric: tabular-nums;
+}
+/* What a price is per, always in full: a price cut short reads as a wrong one */
+html[data-dir="peeky"] .el-bc-price-per {
+  font: var(--bt-sticker-small);
+  display: block;
+  margin-top: 2px;
+  opacity: 0.82;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-dir="peeky"] .el-bc-stickers-s,
+  html[data-dir="peeky"] .el-peel,
+  html[data-dir="peeky"] .el-peel .el-bc-stickers-s {
+    transition: none;
+  }
+}

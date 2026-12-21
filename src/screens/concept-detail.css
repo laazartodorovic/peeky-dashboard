@@ -1,0 +1,123 @@
+/* The concept page (see concept-detail.tsx). Scoped to html[data-dir="peeky"].
+   One left edge from top to bottom, one page, no tabs. The title block, then the brand's own ad on a
+   dotted canvas, then the sections 56px apart, each title 14px above its boxes. Boxes
+   are the overview's: white, 18px corners, a 0.5px very light ring, a tiny shadow, 24px inside
+   (16px on a phone). Grey pills, no separators, favicons bare. */
+
+html[data-dir="peeky"] .el-cd {
+  gap: 56px;
+}
+
+/* ───────── Hero ───────── */
+
+/* ───────── Sections ───────── */
+html[data-dir="peeky"] .el-cd-copy .el-btn-icon {
+  width: 14px;
+  height: 14px;
+}
+@keyframes el-cd-settle {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+
+/* ───────── Phone ───────── */
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-cd {
+    gap: 44px;
+  }
+}
+
+/* ───────── One page: the idea, the script, the ad's copy (concept-detail.tsx) ───────── */
+
+/* A part you can rewrite: the page's own text; pointed at, a faint ground says it can be changed */
+html[data-dir="peeky"] .el-ed {
+  margin: -4px -8px;
+  border-radius: 8px;
+  padding: 4px 8px;
+  cursor: text;
+  outline: none;
+  transition: background-color 120ms ease;
+}
+html[data-dir="peeky"] .el-ed:hover,
+html[data-dir="peeky"] .el-ed:focus-visible {
+  background: rgb(var(--el-hair) / 0.045);
+  outline: none;
+}
+html[data-dir="peeky"] .el-ed.is-empty {
+  color: var(--el-ink-4);
+}
+/* Being rewritten: a white text box in the same type, its light stroke a shade darker; Cancel and Save under it */
+html[data-dir="peeky"] .el-ed-open {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+html[data-dir="peeky"] textarea.el-ed-input,
+html[data-dir="peeky"] textarea.el-ed-input:focus,
+html[data-dir="peeky"] textarea.el-ed-input:focus-visible {
+  display: block;
+  width: calc(100% + 20px);
+  margin: -9px -10px -1px;
+  resize: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: var(--el-input);
+  padding: 8px 10px;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  caret-color: var(--el-ink);
+  outline: none;
+  box-shadow:
+    0 0 0 0.5px rgb(var(--el-hair) / 0.5),
+    0 1px 2px 0 rgb(var(--el-shade) / 0.05),
+    0 2px 6px -3px rgb(var(--el-shade) / 0.06);
+}
+html[data-dir="peeky"] .el-ed-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  animation: el-ed-in 140ms ease both;
+}
+@keyframes el-ed-in {
+  from {
+    opacity: 0;
+  }
+}
+html[data-dir="peeky"] .el-ed-actions .el-btn.is-save {
+  background: var(--el-black);
+  box-shadow: none;
+  color: var(--el-on-black);
+}
+html[data-dir="peeky"] .el-ed-actions .el-btn.is-save:hover {
+  background: var(--el-black-hover);
+}
+html[data-dir="peeky"] .el-ed-actions .el-btn.is-save[disabled] {
+  cursor: default;
+  opacity: 0.35;
+}
+html[data-dir="peeky"] .el-ed-back {
+  margin-right: auto;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--el-ink-4);
+  transition: color 120ms ease;
+}
+html[data-dir="peeky"] .el-ed-back:hover {
+  color: var(--el-ink);
+}
+@keyframes el-cd-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-dir="peeky"] .el-ed-actions {
+    animation: none;
+  }
+}

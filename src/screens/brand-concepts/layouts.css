@@ -1,0 +1,234 @@
+/*
+  The Brand page under its heading (see layouts.tsx): the main stickers loose on a 16:10 board, every
+  line as a text box under it, its label beside it. The stickers themselves are in elements.css.
+*/
+
+/* ───────── Type: one scale for the whole page ───────── */
+/* Display is the promise alone; body is every line's own words; strong names a line; meta is the
+   small grey words. Inside stickers: a label, a small caption, a sentence, and Allo for figures,
+   big or medium. Inter everywhere else. */
+html[data-dir="peeky"] .el-bc-show {
+  --bt-display: 500 22px/30px var(--el-sans);
+  --bt-body: 450 15px/23px var(--el-sans);
+  --bt-strong: 500 15px/22px var(--el-sans);
+  --bt-meta: 450 13px/18px var(--el-sans);
+  --bt-sticker: 650 13px/17px var(--el-sans);
+  --bt-sticker-small: 600 12px/15px var(--el-sans);
+  --bt-sticker-text: 500 13.5px/19px var(--el-sans);
+  --bt-figure: 900 38px/40px "Allo", var(--el-sans);
+  --bt-figure-s: 900 28px/30px "Allo", var(--el-sans);
+}
+html[data-dir="peeky"] .el-bv-what {
+  font: var(--bt-meta);
+  white-space: nowrap;
+  color: var(--el-ink-4);
+}
+
+/* ───────── 03 Board and lines: the main stickers loose on a board, every line a text box under it ───────── */
+html[data-dir="peeky"] .el-bb {
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+}
+html[data-dir="peeky"] .el-bb-item {
+  position: absolute;
+}
+/* Each sticker drawn a size down, so the main ones fit the board together */
+html[data-dir="peeky"] .el-bb-item > .el-peel > * {
+  zoom: var(--bz);
+}
+html[data-dir="peeky"] .el-bb-item.is-small > .el-peel > * {
+  zoom: var(--bz-small);
+}
+/* The lines: each its label over a white text box, always open */
+html[data-dir="peeky"] .el-bb-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+html[data-dir="peeky"] .el-bb-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+/* Each line: its label at the left, on one line, the box beside it; every box the same width */
+html[data-dir="peeky"] .el-bb-field {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 64px;
+  scroll-margin-top: 24px;
+}
+html[data-dir="peeky"] .el-bb-label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding-top: 13px;
+}
+html[data-dir="peeky"] .el-bb-label-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--bt-strong);
+  white-space: nowrap;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-bb-label-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--el-ink-4);
+  transition: color 140ms ease;
+}
+/* The line being written: its icon one shade darker, no more */
+html[data-dir="peeky"] .el-bb-field:focus-within .el-bb-label-icon {
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-bb-reset {
+  margin-top: 4px;
+  font: var(--bt-meta);
+  color: var(--el-ink-4);
+  transition: color 120ms ease;
+}
+html[data-dir="peeky"] .el-bb-reset:hover {
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] textarea.el-bb-input {
+  display: block;
+  width: 100%;
+  /* Room for four lines before it grows; the grip drags it taller */
+  min-height: 118px;
+  resize: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: var(--el-input);
+  padding: 13px 16px;
+  font: var(--bt-body);
+  color: var(--el-ink);
+  caret-color: var(--el-ink);
+  outline: none;
+  box-shadow: var(--el-box-shadow);
+  transition: box-shadow 140ms ease;
+}
+html[data-dir="peeky"] textarea.el-bb-input:hover {
+  box-shadow: var(--el-box-shadow-hover);
+}
+/* The box and the grip at its lower right corner that drags it taller: two short strokes, in the label's grey */
+html[data-dir="peeky"] .el-bb-box {
+  min-width: 0;
+}
+html[data-dir="peeky"] .el-bb-frame {
+  position: relative;
+}
+html[data-dir="peeky"] .el-bb-grip {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--el-ink-4);
+  cursor: ns-resize;
+  touch-action: none;
+  transition: color 120ms ease;
+}
+html[data-dir="peeky"] .el-bb-grip svg {
+  width: 10px;
+  height: 10px;
+}
+html[data-dir="peeky"] .el-bb-grip:hover,
+html[data-dir="peeky"] .el-bb-grip:active {
+  color: var(--el-ink);
+}
+/* With a mouse, the grip shows only while the box is pointed at (or being dragged) */
+@media (hover: hover) {
+  html[data-dir="peeky"] .el-bb-grip {
+    opacity: 0;
+    transition:
+      opacity 140ms ease,
+      color 120ms ease;
+  }
+  html[data-dir="peeky"] .el-bb-box:hover .el-bb-grip,
+  html[data-dir="peeky"] .el-bb-grip:active {
+    opacity: 1;
+  }
+}
+/* A change not saved yet: Cancel and Save just under the box at the right, pushing the lines below
+   down so the room between lines stays the same; once saved, a tick and "Saved" in their place for
+   a moment */
+html[data-dir="peeky"] .el-bb-actions {
+  display: flex;
+  margin-top: 10px;
+  justify-content: flex-end;
+  height: 28px;
+  align-items: center;
+  gap: 6px;
+  animation: el-bb-actions-in 140ms ease both;
+}
+@keyframes el-bb-actions-in {
+  from {
+    opacity: 0;
+  }
+}
+html[data-dir="peeky"] .el-bb-actions .el-btn.is-save {
+  background: var(--el-black);
+  box-shadow: none;
+  color: var(--el-on-black);
+}
+html[data-dir="peeky"] .el-bb-actions .el-btn.is-save:hover {
+  background: var(--el-black-hover);
+}
+html[data-dir="peeky"] .el-bb-actions.is-saved {
+  gap: 5px;
+  padding-right: 2px;
+  font: var(--bt-meta);
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-bb-actions.is-saved .el-btn-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--el-ink-3);
+}
+
+/* Being written: the same light stroke and shadow as at rest, only the stroke darker; no focus ring
+   of the page's own (.el-app :focus-visible) round it */
+html[data-dir="peeky"] textarea.el-bb-input:focus,
+html[data-dir="peeky"] textarea.el-bb-input:focus-visible,
+html[data-dir="peeky"] textarea.el-bb-input:focus:hover {
+  outline: none;
+  box-shadow:
+    0 0 0 0.5px rgb(var(--el-hair) / 0.5),
+    0 1px 2px 0 rgb(var(--el-shade) / 0.05),
+    0 2px 6px -3px rgb(var(--el-shade) / 0.06);
+}
+
+@media (max-width: 640px) {
+  /* On a phone the label goes back over its box */
+  html[data-dir="peeky"] .el-bb-field {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+  }
+  html[data-dir="peeky"] .el-bb-fields {
+    gap: 32px;
+  }
+  html[data-dir="peeky"] .el-bb-label {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 10px;
+    padding-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-dir="peeky"] textarea.el-bb-input {
+    transition: none;
+  }
+  html[data-dir="peeky"] .el-bb-actions {
+    animation: none;
+  }
+}

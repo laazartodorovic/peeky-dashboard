@@ -1,0 +1,586 @@
+/*
+  The concept page (concept-answer.tsx). It keeps the page as Overview has it: the one 598px .el-page, 550px of content, the same left edge; nothing widens it or bleeds out
+  of it. Only Inter and the display face of the titles. No box inside a box, no tiny uppercase labels,
+  no separators. An editable line (.el-ed) keeps its -4px -8px margin, so its text sits flush with
+  the text around it; only a chip or a pill drawn round its words sets its own.
+*/
+
+/* ═══════════ Shared ═══════════ */
+
+html[data-dir="peeky"] .el-page.el-kv {
+  gap: 48px;
+}
+/* The concept page: sections 72px apart; the top bar to the title, and the title to the ad, stay as they were */
+html[data-dir="peeky"] .el-page.el-kv.el-kv-answer {
+  gap: 72px;
+}
+html[data-dir="peeky"] .el-kv-answer > .el-kv-bar + .el-kv-head,
+html[data-dir="peeky"] .el-kv-answer > .el-kv-head + .el-kv-board {
+  margin-top: -24px;
+}
+/* The colour pairs, for frames and grounds: a dark ground with a pale tint of its hue, a light one with near-black */
+html[data-dir="peeky"] .el-kv .is-tone-0 { --bg: var(--el-sw-forest); --ink: var(--el-sw-mint-ink); }
+html[data-dir="peeky"] .el-kv .is-tone-1 { --bg: var(--el-sw-navy); --ink: var(--el-sw-ice); }
+html[data-dir="peeky"] .el-kv .is-tone-2 { --bg: var(--el-sw-raspberry); --ink: var(--el-sw-raspberry-ink); }
+html[data-dir="peeky"] .el-kv .is-tone-3 { --bg: var(--el-sw-lime); --ink: var(--el-sw-navy); }
+html[data-dir="peeky"] .el-kv .is-tone-4 { --bg: var(--el-sw-sky); --ink: var(--el-sw-ink); }
+html[data-dir="peeky"] .el-kv .is-tone-5 { --bg: var(--el-sw-wine); --ink: var(--el-sw-wine-ink); }
+html[data-dir="peeky"] .el-kv .is-tone-6 { --bg: var(--el-sw-lemon); --ink: var(--el-sw-ink); }
+html[data-dir="peeky"] .el-kv .is-tone-7 { --bg: var(--el-sw-mint); --ink: var(--el-sw-forest); }
+
+/* The quiet top: back to Concepts at the left, one round menu at the right */
+html[data-dir="peeky"] .el-kv-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  /* The back button and the title sit where the format page's do */
+  margin: -2px 0 -26px;
+}
+html[data-dir="peeky"] .el-kv-back {
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--el-ink-3);
+  transition: color 120ms ease;
+}
+html[data-dir="peeky"] .el-kv-back:hover {
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-kv-back svg {
+  width: 16px;
+  height: 16px;
+  transition: translate 160ms var(--el-ease);
+}
+html[data-dir="peeky"] .el-kv-back:hover svg {
+  translate: -2px 0;
+}
+html[data-dir="peeky"] .el-kv-more {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--el-fill);
+  color: var(--el-ink-2);
+  transition: background-color 120ms ease;
+}
+html[data-dir="peeky"] .el-kv-more:hover,
+html[data-dir="peeky"] .el-kv-more[aria-expanded="true"] {
+  background: var(--el-fill-2);
+}
+html[data-dir="peeky"] .el-kv-more svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+html[data-dir="peeky"] .el-kv-menu .el-pop {
+  width: 248px;
+}
+html[data-dir="peeky"] .el-kv-menu-icon {
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-kv-menu-tick {
+  color: var(--el-disc-off);
+}
+html[data-dir="peeky"] .el-kv-menu-tick.is-on {
+  color: var(--el-disc-ok);
+}
+
+/* The head: the format and Made, the title, the idea with no label, the facts */
+html[data-dir="peeky"] .el-kv-head {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+html[data-dir="peeky"] .el-kv-made {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--el-made-ink-2);
+}
+html[data-dir="peeky"] .el-kv-made svg {
+  width: 15px;
+  height: 15px;
+  color: var(--el-emerald);
+}
+html[data-dir="peeky"] .el-kv .el-ed.el-kv-title {
+  margin: -4px -8px;
+  font-family: var(--lt-funnel), var(--el-sans);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-kv .el-ed.el-kv-idea {
+  margin: -4px -8px;
+  font-size: 16px;
+  line-height: 25px;
+  letter-spacing: -0.008em;
+  text-wrap: pretty;
+  color: var(--el-ink-2);
+}
+html[data-dir="peeky"] .el-kv-head .el-ed.el-kv-idea {
+  margin-top: -8px;
+}
+/* Sections */
+html[data-dir="peeky"] .el-kv-sec {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 16px;
+  scroll-margin-top: 32px;
+}
+
+/* ───────── The script's parts ───────── */
+html[data-dir="peeky"] .el-kv-said,
+html[data-dir="peeky"] .el-kv-cap {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: flex-start;
+  gap: 9px;
+}
+/* What is said: a pale blue bubble */
+html[data-dir="peeky"] .el-kv-said {
+  border-radius: 16px 16px 16px 5px;
+  background: var(--el-sw-peri);
+  padding: 9px 14px 9px 12px;
+  color: var(--el-sw-peri-ink);
+}
+/* The words on screen: a black caption */
+html[data-dir="peeky"] .el-kv-cap {
+  border-radius: 10px;
+  background: var(--el-sw-ink);
+  padding: 7px 12px 7px 10px;
+  color: #fff;
+}
+html[data-dir="peeky"] .el-kv-pi {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-top: 4px;
+  opacity: 0.6;
+}
+html[data-dir="peeky"] .el-kv .el-ed.el-kv-pt {
+  min-width: 0;
+  margin: -2px -6px;
+  padding: 2px 6px;
+  font-size: 14.5px;
+  line-height: 22px;
+  text-wrap: pretty;
+  color: inherit;
+}
+html[data-dir="peeky"] .el-kv-cap .el-ed.el-kv-pt {
+  font-weight: 500;
+}
+html[data-dir="peeky"] .el-kv-said .el-ed.el-kv-pt:hover {
+  background: rgba(19, 35, 110, 0.06);
+}
+html[data-dir="peeky"] .el-kv-cap .el-ed.el-kv-pt:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+/* A line being rewritten inside a coloured ground is written in black on its white box */
+html[data-dir="peeky"] .el-kv-said .el-ed-open,
+html[data-dir="peeky"] .el-kv-cap .el-ed-open {
+  flex: 1;
+  font-weight: 400;
+  color: var(--el-ink);
+}
+
+/* ═══════════ 07 Answer ═══════════ */
+/* The ad it answers, on a plain board as on the format page; whose ad it is on a sticker at its foot */
+/* The board takes the ad's own shape, the ad inset the same share on every side */
+html[data-dir="peeky"] .el-kv-board {
+  position: relative;
+  display: block;
+  /* A share of the width on every side, so the gap round the ad is the same top, bottom and sides */
+  padding: 9%;
+  margin: 0;
+  border-radius: 28px;
+  background-color: var(--el-board);
+  box-shadow: inset 0 0 0 0.5px rgb(var(--el-hair) / 0.08);
+}
+html[data-dir="peeky"] .el-kv-board-ad {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
+
+/* Ad copy: as it reads under an ad in a feed */
+html[data-dir="peeky"] .el-kv-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: 18px;
+  background: var(--el-box);
+  padding: 20px 20px 16px;
+  box-shadow: var(--el-box-shadow);
+}
+html[data-dir="peeky"] .el-kv-feed-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+html[data-dir="peeky"] .el-kv-feed-name {
+  display: flex;
+  flex-direction: column;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 19px;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-kv-feed-sponsored {
+  font-size: 12.5px;
+  font-weight: 450;
+  line-height: 16px;
+  color: var(--el-ink-4);
+}
+html[data-dir="peeky"] .el-ed.el-kv-feed-primary {
+  margin: -4px -8px;
+  font-size: 16px;
+  line-height: 25px;
+  text-wrap: pretty;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-kv-feed-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 4px -8px 0;
+  border-radius: 12px;
+  background: var(--el-chip-soft);
+  padding: 12px 12px 12px 16px;
+}
+html[data-dir="peeky"] .el-ed.el-kv-feed-headline {
+  margin: -4px -8px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 21px;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-ed.el-kv-feed-button {
+  flex: none;
+  border-radius: 8px;
+  background: var(--el-lift);
+  margin: 0;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--el-ink);
+  box-shadow: 0 0 0 0.5px rgb(var(--el-hair) / 0.16), 0 1px 2px rgb(var(--el-shade-2) / 0.08);
+}
+
+/* Make it: the shoot in a line, then Do and Don't one under the other, a mark on every point */
+html[data-dir="peeky"] .el-kv-make-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+html[data-dir="peeky"] .el-ed.el-kv-make-how {
+  margin: -4px -8px;
+  font-size: 16px;
+  line-height: 25px;
+  text-wrap: pretty;
+  color: var(--el-ink-2);
+}
+html[data-dir="peeky"] .el-kv-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+html[data-dir="peeky"] .el-kv-rule {
+  border-radius: 18px;
+  background: var(--el-box);
+  padding: 20px 22px 22px;
+  box-shadow: var(--el-box-shadow);
+}
+html[data-dir="peeky"] .el-kv-rule-line {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-kv-rule-mark {
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+}
+html[data-dir="peeky"] .el-kv-rule.is-do .el-kv-rule-mark {
+  color: var(--el-disc-ok);
+}
+html[data-dir="peeky"] .el-kv-rule.is-dont .el-kv-rule-mark {
+  color: var(--el-disc-no);
+}
+
+/* The top: a back button, and Mark as made in view on the right beside the menu */
+html[data-dir="peeky"] .el-kv-bar-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+html[data-dir="peeky"] .el-kv-madebtn .el-kv-madebtn-tick {
+  width: 16px;
+  height: 16px;
+  color: var(--el-disc-off);
+}
+html[data-dir="peeky"] .el-kv-madebtn.is-made .el-kv-madebtn-tick {
+  color: var(--el-disc-ok);
+}
+
+/* ───────── Phone ───────── */
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-kv .el-ed.el-kv-title {
+    font-size: 30px;
+    line-height: 35px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-dir="peeky"] .el-kv-back svg {
+    transition: none;
+  }
+}
+
+/* ═══════════ The script ═══════════ */
+/* What is said is peri, the words on screen lemon, as everywhere on the page. */
+
+html[data-dir="peeky"] .el-ks {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 4px;
+}
+html[data-dir="peeky"] .el-ks ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The words on screen are lemon here too */
+html[data-dir="peeky"] .el-ks .el-kv-cap {
+  background: var(--el-sw-lemon);
+  color: var(--el-sw-ink);
+}
+html[data-dir="peeky"] .el-ks .el-kv-cap .el-ed.el-kv-pt:hover {
+  background: rgba(19, 19, 19, 0.06);
+}
+html[data-dir="peeky"] .el-ks .el-kv-said .el-ed.el-kv-pt {
+  font-weight: 500;
+}
+html[data-dir="peeky"] .el-ks .el-ed-open {
+  flex: 1;
+  min-width: 0;
+  font-weight: 400;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-ks-split-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+html[data-dir="peeky"] .el-ks-split-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+}
+html[data-dir="peeky"] .el-ks-split-body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-ks-split-row {
+    column-gap: 12px;
+  }
+}
+
+/* ═══════════ Answer, as drawn: quiet facts, plain board, chips for each scene, a flat do and don't ═══════════ */
+
+/* The board: the ad on the warm ground, 72px round it */
+html[data-dir="peeky"] .el-kv-answer .el-kv-board {
+  padding: 72px;
+  background-image: none;
+}
+html[data-dir="peeky"] .el-kv-answer .el-kv-board-ad {
+  border-radius: 12px;
+}
+/* A tablet: the ad bigger, the board a thin frame round it */
+@media (max-width: 1023px) {
+  html[data-dir="peeky"] .el-kv-answer .el-kv-board {
+    padding: 24px;
+  }
+}
+
+/* The script: each scene's number in grey beside two chips, what we see and what we read */
+html[data-dir="peeky"] .el-kv-answer .el-ks {
+  margin-top: 0;
+}
+/* The hook as the script's title (Funnel 28), Copy script at its right, 26px over the cuts */
+html[data-dir="peeky"] .el-kv-answer .el-ks-sec {
+  gap: 26px;
+}
+html[data-dir="peeky"] .el-ks-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+html[data-dir="peeky"] .el-ed.el-ks-hook {
+  min-width: 0;
+  max-width: 430px;
+  /* The text box's own padding reaches past the column, so the words start on its edge */
+  margin: 0 0 0 -8px;
+  font-family: var(--lt-funnel), var(--el-sans);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 33px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--el-ink);
+}
+/* The cuts 28px apart: "Cut 1" in a 52px column, centred on the first chip's 36px */
+html[data-dir="peeky"] .el-kv-answer .el-ks-split-list {
+  gap: 28px;
+}
+html[data-dir="peeky"] .el-kv-answer .el-ks-split-row {
+  grid-template-columns: 52px minmax(0, 1fr);
+  column-gap: 14px;
+}
+html[data-dir="peeky"] .el-ks-num {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 36px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-kv-answer .el-ks-split-body {
+  gap: 8px;
+}
+html[data-dir="peeky"] .el-kv-see,
+html[data-dir="peeky"] .el-kv-answer .el-ks .el-kv-cap {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: flex-start;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 7px 12px;
+}
+html[data-dir="peeky"] .el-kv-see {
+  background: var(--el-chip);
+  color: var(--el-ink);
+}
+/* Rewriting one: the label takes the whole line and the text box sits inside it, clear of its edge and its icon */
+html[data-dir="peeky"] .el-ks :is(.el-kv-see, .el-kv-cap):has(.el-ed-open) {
+  display: flex;
+  width: 100%;
+  align-self: stretch;
+  padding-bottom: 10px;
+}
+html[data-dir="peeky"] .el-ks :is(.el-kv-see, .el-kv-cap) textarea.el-ed-input {
+  width: calc(100% + 12px);
+  margin: -3px -6px 0;
+  border-radius: 7px;
+  padding: 3px 6px;
+}
+html[data-dir="peeky"] .el-ks :is(.el-kv-see, .el-kv-cap) .el-ed-actions {
+  margin-right: -6px;
+}
+html[data-dir="peeky"] .el-kv-answer .el-ks .el-kv-cap {
+  background: #f3f86e;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-kv-answer .el-ks .el-kv-pi {
+  margin-top: 4px;
+  opacity: 1;
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-kv-answer .el-ks .el-ed.el-kv-pt {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
+/* On a coloured ground the mark is a softer step of that ground's own ink, never grey */
+html[data-dir="peeky"] .el-kv-answer .el-ks :is(.el-kv-said, .el-kv-cap) .el-kv-pi {
+  color: inherit;
+  opacity: 0.72;
+}
+html[data-dir="peeky"] .el-kv-see .el-ed.el-kv-pt:hover {
+  background: rgba(19, 19, 19, 0.05);
+}
+html[data-dir="peeky"] .el-kv-see .el-ed-open {
+  flex: 1;
+  min-width: 0;
+  font-weight: 400;
+  color: var(--el-ink);
+}
+
+/* Where each line of the copy goes, under the preview */
+/* Make it: the shoot in a line, then every do and don't on its own line with its mark, no boxes */
+html[data-dir="peeky"] .el-kv-answer .el-kv-sec:has(.el-kv-rules) {
+  gap: 20px;
+}
+html[data-dir="peeky"] ul.el-kv-rules {
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html[data-dir="peeky"] .el-kv-rules .el-kv-rule-line {
+  column-gap: 10px;
+}
+html[data-dir="peeky"] .el-kv-rule-line.is-do .el-kv-rule-mark {
+  color: var(--el-disc-ok);
+}
+html[data-dir="peeky"] .el-kv-rule-line.is-dont .el-kv-rule-mark {
+  color: var(--el-disc-no);
+}
+
+/* ───── The facts, under the ad: the format page's key, a sentence then each fact with its mark ───── */
+html[data-dir="peeky"] .el-kv-about {
+  gap: 14px;
+}
+html[data-dir="peeky"] .el-kv-about .el-fx-mean {
+  margin: 20px 0 0;
+}
+/* The funnel's and the effort's bars in the square's own ink, the stages and the effort it has solid */
+html[data-dir="peeky"] .el-kv .el-kv-about :is(.el-cc-funnel, .el-cc-effort) rect {
+  fill: currentColor;
+  opacity: 0.3;
+}
+html[data-dir="peeky"] .el-kv .el-kv-about :is(.el-cc-funnel, .el-cc-effort) rect.is-on {
+  opacity: 1;
+}
+html[data-dir="peeky"] .el-kv-about .el-fx-mean-row {
+  grid-template-columns: 32px 160px minmax(0, 1fr);
+}
+html[data-dir="peeky"] .el-kv-about .el-fx-mean-name {
+  white-space: normal;
+}
+html[data-dir="peeky"] .el-kv-about a.el-fx-mean-name:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--el-fill-3);
+  text-underline-offset: 3px;
+}

@@ -1,0 +1,79 @@
+html[data-dir="peeky"] .el-cl-kind {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-cl-kind-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+/* Groups: a heading with the group's mark, its name and how many */
+html[data-dir="peeky"] .el-cl-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+html[data-dir="peeky"] .el-cl-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+html[data-dir="peeky"] .el-cl-group-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 21px;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-cl-group-head .el-count {
+  margin: 0;
+}
+html[data-dir="peeky"] .el-cl-group-head .el-cl-kind {
+  color: var(--el-ink-2);
+}
+html[data-dir="peeky"] .el-cl-group-bars {
+  width: 16px;
+  height: 16px;
+}
+/* A white card, the house shadow */
+html[data-dir="peeky"] :is(.el-ccd-compact, .el-ccd-split, .el-ccd-band, .el-ccd-poster, .el-ccd-lifted),
+html[data-dir="peeky"] .is-v-table {
+  background: var(--el-box);
+  box-shadow: var(--el-box-shadow);
+  transition: box-shadow 160ms ease;
+}
+html[data-dir="peeky"] :is(.el-ccd-compact, .el-ccd-split, .el-ccd-band, .el-ccd-poster, .el-ccd-lifted):hover {
+  box-shadow: var(--el-box-shadow-hover);
+}
+
+/* 01 Compact: a 72px ad, the title and one quiet line, the pair centred on the ad */
+html[data-dir="peeky"] .is-v-compact {
+  gap: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-dir="peeky"] :is(.el-ccd-pic, .el-ccd-lifted .el-cl-ad) {
+    transition: none;
+  }
+}
+
+/* With nothing made yet the list needs no heading of its own: the sentence and the filters lead
+   straight into it, 20px down. The heading stays for screen readers. When Made follows, both
+   sections keep their headings and sit 48px apart. */
+html[data-dir="peeky"] .el-cl-quiet-head > .el-sec-head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html[data-dir="peeky"] .el-concepts-page .el-cl-made {
+  margin-top: 28px;
+}

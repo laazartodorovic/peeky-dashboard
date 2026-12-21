@@ -1,0 +1,52 @@
+/*
+  Brand (see brand.tsx): the page and its heading sentence, set like the overview's.
+  The board and the lines under it are in brand-concepts/layouts.css, the stickers in
+  brand-concepts/elements.css.
+*/
+
+html[data-dir="peeky"] .el-page.el-br {
+  gap: 48px;
+}
+
+/* ───────── The heading: the brand in one sentence ───────── */
+html[data-dir="peeky"] .el-bk-say {
+  max-width: 80%;
+  font-size: 20px;
+  font-weight: 450;
+  line-height: 35px;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-bk-say .el-act {
+  cursor: pointer;
+  white-space: nowrap;
+}
+html[data-dir="peeky"] .el-act.is-who {
+  background: var(--el-w-who);
+}
+html[data-dir="peeky"] .el-act.is-who:hover {
+  background: var(--el-w-who-2);
+}
+html[data-dir="peeky"] .el-act-icon.is-who {
+  color: var(--el-disc-who);
+}
+
+html[data-dir="peeky"] .el-br .el-bk-say {
+  max-width: 440px;
+}
+
+/* ───────── Phone ───────── */
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-page.el-br {
+    gap: 40px;
+  }
+  html[data-dir="peeky"] .el-bk-say {
+    max-width: none;
+    font-size: 18px;
+    line-height: 33px;
+  }
+  html[data-dir="peeky"] .el-br .el-bk-say {
+    max-width: none;
+  }
+}

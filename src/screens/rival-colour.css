@@ -1,0 +1,32 @@
+/* A rival's mark (see rival-colour.tsx): bare, its own corners softly rounded */
+html[data-dir="peeky"] .el-cv-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+html[data-dir="peeky"] .el-cv-mark img {
+  display: block;
+  /* the file itself softly rounded (12px at 48px), never a tile or ring around it */
+  border-radius: 25%;
+  object-fit: contain;
+}
+/* A mark of one dark colour would sink into the deep ground, so it turns white there */
+html[data-dir="peeky"] .el-cv-mark.is-reversed img {
+  border-radius: 0;
+  filter: brightness(0) invert(1);
+}
+html[data-dir="peeky"] .el-cv-mark.is-turned img {
+  border-radius: 0;
+  filter: invert(1) hue-rotate(180deg);
+}
+/* Drawn in the poster's ink (KNOCK in rival-colour.tsx), it is the bare drawing, with no corners to round */
+html[data-dir="peeky"] .el-cv-mark.is-knocked img {
+  border-radius: 0;
+}
+/* The soft rim of the tile it is lifted off, trimmed */
+html[data-dir="peeky"] .el-cv-mark.is-lift img {
+  clip-path: inset(6% round 26%);
+}
+html[data-dir="peeky"] .el-cv-knock {
+  position: absolute;
+}

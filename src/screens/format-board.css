@@ -1,0 +1,1016 @@
+/*
+  The format page (see format-board.tsx). One column,
+  as the main pages; sections 72px apart; no box inside a box, no tiny uppercase labels, no separators.
+*/
+
+html[data-dir="peeky"] .el-page.el-fx {
+  --el-fd2-wash-S: oklch(95.4% 0.038 70.67);
+  --el-fd2-wash-A: oklch(95.6% 0.036 180.72);
+  --el-fd2-wash-B: oklch(95.6% 0.03 236.62);
+  --el-fd2-wash-C: oklch(96.6% 0.04 95.28);
+  --el-fd2-wash-D: oklch(95.6% 0.03 17.38);
+  gap: 72px;
+}
+/* The head keeps its old 48px over the board; the sections under it stay 72px apart */
+html[data-dir="peeky"] .el-page.el-fx > .el-fx-left + .el-fx-show {
+  margin-top: -24px;
+}
+html[data-dir="peeky"] .el-fx .is-tier-S {
+  --tier: var(--el-tier-S);
+  --wash: var(--el-fd2-wash-S);
+}
+html[data-dir="peeky"] .el-fx .is-tier-A {
+  --tier: var(--el-tier-A);
+  --wash: var(--el-fd2-wash-A);
+}
+html[data-dir="peeky"] .el-fx .is-tier-B {
+  --tier: var(--el-tier-B);
+  --wash: var(--el-fd2-wash-B);
+}
+html[data-dir="peeky"] .el-fx .is-tier-C {
+  --tier: var(--el-tier-C);
+  --wash: var(--el-fd2-wash-C);
+}
+html[data-dir="peeky"] .el-fx .is-tier-D {
+  --tier: var(--el-tier-D);
+  --wash: var(--el-fd2-wash-D);
+}
+html[data-dir="peeky"] .el-fx-back {
+  align-self: flex-start;
+  margin-bottom: -24px;
+}
+html[data-dir="peeky"] .el-fx-tier-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: currentColor;
+}
+html[data-dir="peeky"] .el-fx-star {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--el-o400);
+}
+
+/* The title and the lede */
+html[data-dir="peeky"] .el-fx-title {
+  margin: 0;
+  font-family: var(--lt-funnel), var(--el-sans);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-fx-lede {
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  text-wrap: pretty;
+  color: var(--el-ink-2);
+}
+
+/* ───────── Sections ───────── */
+html[data-dir="peeky"] .el-fx-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-margin-top: 24px;
+}
+html[data-dir="peeky"] .el-fx-fail {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--el-ink-3);
+}
+/* How to make it */
+html[data-dir="peeky"] .el-fx-rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+html[data-dir="peeky"] .el-fx-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  border-radius: 18px;
+  padding: 18px 20px;
+  font-size: 14.5px;
+  line-height: 22px;
+  color: var(--el-ink-2);
+}
+html[data-dir="peeky"] .el-fx-rule-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-top: 1px;
+}
+html[data-dir="peeky"] .el-fx-rule.is-do .el-fx-rule-icon {
+  color: var(--el-disc-ok);
+}
+html[data-dir="peeky"] .el-fx-rule.is-dont .el-fx-rule-icon {
+  color: var(--el-disc-no);
+}
+html[data-dir="peeky"] .el-fx-rules.is-boxes .el-fx-rule {
+  background: var(--el-box);
+  box-shadow: var(--el-box-shadow);
+}
+html[data-dir="peeky"] .el-fx-rules.is-quotes {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+html[data-dir="peeky"] .el-fx-rules.is-quotes .el-fx-rule {
+  padding: 0;
+  font-family: var(--lt-funnel), var(--el-sans);
+  font-size: 21px;
+  line-height: 30px;
+  letter-spacing: -0.01em;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-fx-rules.is-quotes .el-fx-rule-icon {
+  width: 24px;
+  height: 24px;
+  margin-top: 3px;
+}
+/* Concepts */
+html[data-dir="peeky"] .el-fx-concepts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html[data-dir="peeky"] .el-fx-concept {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 14px;
+  border-radius: 16px;
+  background: var(--el-box);
+  padding: 12px 18px 12px 12px;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: var(--el-box-shadow);
+  transition: box-shadow 160ms ease;
+}
+html[data-dir="peeky"] .el-fx-concept:hover {
+  box-shadow: var(--el-box-shadow-hover);
+}
+html[data-dir="peeky"] .el-fx-concepts.is-big {
+  gap: 22px;
+}
+html[data-dir="peeky"] .el-fx-concepts.is-big .el-fx-concept {
+  grid-template-columns: minmax(0, 1fr) 16px;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+/* Rival ads */
+html[data-dir="peeky"] .el-fx-rivals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html[data-dir="peeky"] .el-fx-rivals > li {
+  display: flex;
+  min-width: 0;
+}
+html[data-dir="peeky"] .el-fx-rival {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--el-box);
+  padding: 16px 18px 18px;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: var(--el-box-shadow);
+  transition: box-shadow 160ms ease;
+}
+html[data-dir="peeky"] a.el-fx-rival:hover {
+  box-shadow: var(--el-box-shadow-hover);
+}
+html[data-dir="peeky"] .el-fx-rival-who {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-fx-rival-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--el-ink-2);
+}
+/* The words: who ran it, then what the ad said */
+html[data-dir="peeky"] .el-fx-rival-words {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: inherit;
+}
+/* With the rival's ad: its square picture on the left, like the Make next cards, the words beside it */
+html[data-dir="peeky"] .el-fx-rivals.is-list .el-fx-rival.has-pic {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px 12px 12px;
+}
+html[data-dir="peeky"] .el-fx-rival.has-pic .el-fx-rival-words {
+  gap: 8px;
+}
+html[data-dir="peeky"] .el-fx-rival-pic {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--el-fill);
+}
+/* A rival's ad whose image has expired: no empty square, the card is words only */
+html[data-dir="peeky"] .el-fx-rival-pic:has(img[style*="display: none"]) {
+  display: none;
+}
+html[data-dir="peeky"] .el-fx-rivals.is-list .el-fx-rival.has-pic:has(.el-fx-rival-pic img[style*="display: none"]) {
+  padding: 18px 20px 20px;
+}
+html[data-dir="peeky"] .el-fx-rival-pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+html[data-dir="peeky"] .el-fx-rivals.is-quotes {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+html[data-dir="peeky"] .el-fx-rivals.is-quotes .el-fx-rival {
+  flex-direction: column-reverse;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+html[data-dir="peeky"] .el-fx-rivals.is-quotes .el-fx-rival-text {
+  -webkit-line-clamp: 6;
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--el-ink);
+}
+
+/* ───────── 01 Board: the ad on the dotted board, its facts as stickers ───────── */
+html[data-dir="peeky"] .el-fx-board {
+  position: relative;
+  display: grid;
+  height: 470px;
+  place-items: center;
+  margin-top: -20px;
+  overflow: hidden;
+  border-radius: 28px;
+  background-color: var(--el-board);
+  box-shadow: inset 0 0 0 0.5px rgb(var(--el-hair) / 0.08);
+}
+html[data-dir="peeky"] .el-fx-sticker {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 4px solid #fff;
+  border-radius: 999px;
+  background: #fff;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--el-ink);
+  filter: drop-shadow(0 1px 1px rgb(var(--el-shade-2) / 0.16)) drop-shadow(0 8px 14px rgb(var(--el-shade-2) / 0.16));
+  rotate: var(--tilt, 0deg);
+  transition: rotate 520ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+html[data-dir="peeky"] .el-fx-sticker:hover {
+  rotate: 0deg;
+}
+html[data-dir="peeky"] .el-fx-sticker.is-rank {
+  top: 44px;
+  left: 54px;
+  display: grid;
+  width: 96px;
+  height: 96px;
+  place-content: center;
+  border-radius: 999px;
+  background: var(--el-sw-lime);
+  padding: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--el-sw-navy);
+}
+html[data-dir="peeky"] .el-fx-sticker-big {
+  font-family: "Allo", var(--lt-funnel), var(--el-sans);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 34px;
+}
+html[data-dir="peeky"] .el-fx-sticker.is-kind {
+  top: 70px;
+  right: 50px;
+  background: var(--el-sw-ink);
+  border-color: var(--el-sw-ink);
+  color: #fff;
+}
+html[data-dir="peeky"] .el-fx-sticker.is-kind .el-cl-kind {
+  color: #fff;
+}
+html[data-dir="peeky"] .el-fx-sticker.is-places {
+  right: 40px;
+  bottom: 140px;
+  gap: 6px;
+  padding: 8px 10px;
+}
+html[data-dir="peeky"] .el-fx-sticker.is-funnel {
+  bottom: 56px;
+  left: 40px;
+  background: var(--el-sw-peri);
+  border-color: #fff;
+  color: var(--el-sw-peri-ink);
+}
+html[data-dir="peeky"] .el-fx-sticker.is-funnel .el-cc-fact-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* ───────── Board, revised ───────── */
+/* The ad itself on the board, in its own shape, no phone round it */
+html[data-dir="peeky"] .el-fx-board .el-fx-board-ad {
+  height: 384px;
+  width: auto;
+  border-radius: 22px;
+  rotate: -1.5deg;
+}
+html[data-dir="peeky"] .el-fx-board .el-fx-sticker.is-places {
+  bottom: 92px;
+}
+/* Concepts with the format's ad as a small thumbnail, no tinted icon tile */
+html[data-dir="peeky"] .el-fx-concepts.is-thumbs .el-fx-concept {
+  grid-template-columns: 52px minmax(0, 1fr) 16px;
+  gap: 16px;
+  padding: 10px 20px 10px 10px;
+  border-radius: 18px;
+}
+/* Rival ads one under another */
+html[data-dir="peeky"] .el-fx-rivals.is-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+html[data-dir="peeky"] .el-fx-rivals.is-list .el-fx-rival {
+  gap: 10px;
+  padding: 18px 20px 20px;
+}
+html[data-dir="peeky"] .el-fx-rivals.is-list .el-fx-rival-text {
+  -webkit-line-clamp: 3;
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--el-ink);
+}
+
+/* ───────── Shared by the variants ───────── */
+/* The stickers sit on the board itself unless a variant lines them up */
+html[data-dir="peeky"] .el-fx-stickers {
+  display: contents;
+}
+/* A head set left */
+html[data-dir="peeky"] .el-fx-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+html[data-dir="peeky"] .el-fx-left .el-fx-lede {
+  max-width: 460px;
+}
+/* The way back as a plain arrow and word */
+html[data-dir="peeky"] .el-fx-backtext {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: -24px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--el-ink-3);
+  transition: color 120ms ease;
+}
+html[data-dir="peeky"] .el-fx-backtext:hover {
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-fx-backtext svg {
+  width: 15px;
+  height: 15px;
+  transition: translate 160ms var(--el-ease);
+}
+html[data-dir="peeky"] .el-fx-backtext:hover svg {
+  translate: -2px 0;
+}
+html[data-dir="peeky"] .el-fx-left .el-fx-backtext {
+  margin-bottom: 6px;
+}
+html[data-dir="peeky"] .el-fx-backdisc {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--el-fill);
+  color: var(--el-ink-2);
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+html[data-dir="peeky"] .el-fx-backdisc:hover {
+  background: var(--el-fill-2);
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-fx-backdisc svg {
+  width: 15px;
+  height: 15px;
+}
+/* Do and don't as two plain columns, no boxes */
+html[data-dir="peeky"] .el-fx-rules.is-plain {
+  gap: 40px;
+  padding-top: 4px;
+}
+html[data-dir="peeky"] .el-fx-rules.is-plain .el-fx-rule {
+  padding: 0;
+  font-size: 15px;
+  line-height: 23px;
+}
+/* Rival ads as plain lines: the bare favicon and name, the line said under it */
+html[data-dir="peeky"] .el-fx-rivals.is-lines {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+  padding-top: 4px;
+}
+html[data-dir="peeky"] .el-fx-rivals.is-lines .el-fx-rival {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 4px;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+html[data-dir="peeky"] .el-fx-rivals.is-lines .el-fx-rival-who {
+  display: contents;
+}
+html[data-dir="peeky"] .el-fx-rivals.is-lines .el-fx-rival-who .el-fav {
+  grid-row: 1 / span 2;
+  margin-top: 1px;
+}
+html[data-dir="peeky"] .el-fx-rivals.is-lines .el-fx-rival-who .truncate {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-fx-rivals.is-lines .el-fx-rival-text {
+  grid-column: 2;
+  -webkit-line-clamp: 3;
+  font-family: var(--lt-funnel), var(--el-sans);
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-fx-rivals.is-lines a.el-fx-rival:hover {
+  box-shadow: none;
+}
+html[data-dir="peeky"] .el-fx-rivals.is-lines a.el-fx-rival:hover .el-fx-rival-text {
+  text-decoration: underline;
+  text-decoration-color: var(--el-ink-4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+html[data-dir="peeky"] .el-fx-rivals.is-quotes .el-fx-rival-who {
+  color: var(--el-ink-3);
+}
+/* Concepts as ads with their names under them, three to a row */
+html[data-dir="peeky"] .el-fx-concepts.is-ads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 14px;
+}
+html[data-dir="peeky"] .el-fx-concepts.is-ads .el-fx-concept {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* ───────── A phone ───────── */
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-page.el-fx {
+    gap: 40px;
+  }
+  html[data-dir="peeky"] .el-fx-title {
+    font-size: 30px;
+    line-height: 34px;
+  }
+  html[data-dir="peeky"] .el-fx-rules,
+  html[data-dir="peeky"] .el-fx-rivals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-dir="peeky"] .el-fx-rules.is-plain {
+    gap: 22px;
+  }
+  html[data-dir="peeky"] .el-fx-concepts.is-ads {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html[data-dir="peeky"] .el-fx-board {
+    height: 420px;
+  }
+  html[data-dir="peeky"] .el-fx-board .el-fx-board-ad {
+    height: 320px;
+  }
+  html[data-dir="peeky"] .el-fx-sticker.is-rank {
+    top: 20px;
+    left: 14px;
+    width: 76px;
+    height: 76px;
+  }
+  html[data-dir="peeky"] .el-fx-sticker-big {
+    font-size: 26px;
+    line-height: 26px;
+  }
+  html[data-dir="peeky"] .el-fx-sticker.is-kind {
+    top: 34px;
+    right: 12px;
+  }
+  html[data-dir="peeky"] .el-fx-sticker.is-places {
+    right: 10px;
+    bottom: 120px;
+  }
+  html[data-dir="peeky"] .el-fx-sticker.is-funnel {
+    bottom: 22px;
+    left: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-dir="peeky"] .el-fx-sticker {
+    transition: none;
+  }
+}
+
+/* ───────── Board, set left: the head reads from the left edge; the ad on the board with every
+   fact stuck round it at its own angle: the tier and the rank at the left, static or video and where
+   it runs at the right, the funnel at the foot ───────── */
+html[data-dir="peeky"] .el-fx.is-board .el-fx-left {
+  gap: 10px;
+}
+html[data-dir="peeky"] .el-fx.is-board .el-fx-back {
+  margin-bottom: 14px;
+}
+html[data-dir="peeky"] .el-fx.is-board .el-fx-lede {
+  max-width: 500px;
+}
+html[data-dir="peeky"] .el-fx-board.is-scatter {
+  height: 580px;
+  margin-top: 0;
+}
+html[data-dir="peeky"] .el-fx-board.is-scatter .el-fx-board-ad {
+  height: 470px;
+}
+html[data-dir="peeky"] .el-fx-board.is-scatter .el-fx-sticker.is-tier {
+  top: 64px;
+  left: 26px;
+}
+html[data-dir="peeky"] .el-fx-board.is-scatter .el-fx-sticker.is-rank {
+  top: 196px;
+  left: 44px;
+}
+html[data-dir="peeky"] .el-fx-board.is-scatter .el-fx-sticker.is-kind {
+  top: 100px;
+  right: 40px;
+}
+html[data-dir="peeky"] .el-fx-board.is-scatter .el-fx-sticker.is-places {
+  bottom: auto;
+}
+html[data-dir="peeky"] .el-fx-board.is-scatter .el-fx-sticker.is-place-0 {
+  top: 262px;
+  right: 22px;
+}
+html[data-dir="peeky"] .el-fx-board.is-scatter .el-fx-sticker.is-place-1 {
+  top: 348px;
+  right: 48px;
+}
+html[data-dir="peeky"] .el-fx-board.is-scatter .el-fx-sticker.is-funnel {
+  bottom: 78px;
+  left: 22px;
+}
+/* A place: its logo and its name */
+html[data-dir="peeky"] .el-fx-sticker.is-places {
+  gap: 7px;
+  padding: 7px 14px 7px 8px;
+}
+/* The funnel's bars in the sticker's own ink, the stages it serves solid */
+html[data-dir="peeky"] .el-fx-sticker .el-cc-funnel rect {
+  fill: currentColor;
+  opacity: 0.22;
+}
+html[data-dir="peeky"] .el-fx-sticker .el-cc-funnel rect.is-on {
+  opacity: 1;
+}
+html[data-dir="peeky"] .el-fx-sticker.is-tier {
+  text-decoration: none;
+  background: var(--wash, #fff);
+}
+html[data-dir="peeky"] .el-fx-sticker.is-tier.is-tier-S .el-fx-star {
+  color: currentColor;
+}
+
+/* Under the board: one plain sentence in the title font */
+html[data-dir="peeky"] .el-fx-about {
+  margin: 0;
+  font-family: var(--lt-funnel), var(--el-sans);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 36px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--el-ink);
+}
+
+/* Do and don't one under the other */
+html[data-dir="peeky"] .el-fx.is-board .el-fx-rules {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* A phone: the board and the cards (after the desktop rules, so they win) */
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-fx-board.is-scatter {
+    height: 460px;
+  }
+  html[data-dir="peeky"] .el-fx-board.is-scatter .el-fx-board-ad {
+    height: 330px;
+  }
+  html[data-dir="peeky"] .el-fx-board.is-scatter .el-fx-sticker.is-tier {
+    top: 18px;
+    left: 12px;
+  }
+  html[data-dir="peeky"] .el-fx-board.is-scatter .el-fx-sticker.is-rank {
+    top: 120px;
+    left: 10px;
+  }
+  html[data-dir="peeky"] .el-fx-board.is-scatter .el-fx-sticker.is-kind {
+    top: 40px;
+    right: 10px;
+  }
+  html[data-dir="peeky"] .el-fx-board.is-scatter .el-fx-sticker.is-place-0 {
+    top: 210px;
+    right: 8px;
+  }
+  html[data-dir="peeky"] .el-fx-board.is-scatter .el-fx-sticker.is-place-1 {
+    top: 280px;
+    right: 14px;
+  }
+  html[data-dir="peeky"] .el-fx-board.is-scatter .el-fx-sticker.is-funnel {
+    bottom: 22px;
+    left: 12px;
+  }
+}
+
+/* ───────── The board's stickers, as on the Brand board: die-cut, an edge in the pale shade of their own
+   colour, a shadow that follows the shape, words in Allo; each a colour pair; three a side ───────── */
+html[data-dir="peeky"] :is(.el-fx-board.is-scatter, .el-fx-cut) .el-fx-sticker {
+  --k: var(--d, #fff);
+  --k-ink: var(--p, var(--el-sw-ink));
+  height: auto;
+  gap: 8px;
+  /* The edge is the pale shade itself, never a mix: a mix with white turns grey */
+  border: 4px solid var(--p, #fff);
+  border-radius: 999px;
+  background: var(--k);
+  padding: 9px 17px 9px 12px;
+  font: 900 18px/22px "Allo", var(--el-sans);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--k-ink);
+  box-shadow: none;
+  filter: drop-shadow(0 1px 1px rgb(var(--el-shade-2) / 0.16)) drop-shadow(0 7px 12px rgb(var(--el-shade-2) / 0.12));
+}
+html[data-dir="peeky"] :is(.el-fx-board.is-scatter, .el-fx-cut) .el-fx-sticker svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: currentColor;
+}
+/* The rank as a coin: round and flat, the number big */
+html[data-dir="peeky"] :is(.el-fx-board.is-scatter, .el-fx-cut) .el-fx-sticker.is-rank {
+  width: 104px;
+  height: 104px;
+  flex-direction: column;
+  gap: 2px;
+  border-width: 5px;
+  border-radius: 50%;
+  background: var(--k);
+  padding: 0;
+  font: 650 13px/16px var(--el-sans);
+  letter-spacing: 0;
+  color: var(--k-ink);
+}
+html[data-dir="peeky"] :is(.el-fx-board.is-scatter, .el-fx-cut) .el-fx-sticker.is-rank .el-fx-sticker-big {
+  font: 900 34px/36px "Allo", var(--el-sans);
+  letter-spacing: -0.03em;
+  color: inherit;
+}
+html[data-dir="peeky"] :is(.el-fx-board.is-scatter, .el-fx-cut) .el-fx-sticker.is-kind .el-cl-kind {
+  color: inherit;
+}
+/* A place: white, its platform's app icon (the key's 32px square, drawn at 24px) and its name */
+html[data-dir="peeky"] .el-fx-sticker-app {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 9px;
+  zoom: 0.75;
+}
+/* ───────── The thumbnail: the ad big on a plain board, the stickers stuck on its edges ─────────
+   The container carries --ar, the ad's own width to height. Stickers keep the Brand board's die-cut look. */
+html[data-dir="peeky"] .el-fx-show {
+  position: relative;
+}
+html[data-dir="peeky"] .el-fx-show .el-fx-board-ad {
+  width: auto;
+  border-radius: 20px;
+}
+/* 1. Stuck on the ad: the ad big, the stickers overlapping its edges and corners */
+html[data-dir="peeky"] .el-fx-show.is-edges {
+  display: grid;
+  place-items: center;
+  padding: 72px;
+  border-radius: 28px;
+  background-color: var(--el-board);
+  box-shadow: inset 0 0 0 0.5px rgb(var(--el-hair) / 0.08);
+}
+html[data-dir="peeky"] .el-fx-show-ad {
+  position: relative;
+  display: block;
+}
+html[data-dir="peeky"] .el-fx-show.is-edges .el-fx-show-ad {
+  width: 100%;
+}
+/* The ad fills the board's width inside its 72px margin, at its own shape */
+html[data-dir="peeky"] .el-fx-show.is-edges .el-fx-board-ad {
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ar);
+  border-radius: 12px;
+}
+/* The stickers scattered loosely round the ad, as if slapped on by hand: each side carries some,
+   at uneven heights and tilts, reaching out into the free board and a little over the ad */
+html[data-dir="peeky"] .el-fx-show.is-edges .el-fx-sticker.is-tier {
+  top: 5.7%;
+  left: -12%;
+  rotate: -11deg;
+}
+html[data-dir="peeky"] .el-fx-show.is-edges .el-fx-sticker.is-rank {
+  top: -5.3%;
+  right: -9.6%;
+  left: auto;
+  width: 114px;
+  height: 114px;
+  border-width: 5.5px;
+  font-size: 14px;
+  line-height: 17px;
+  rotate: 13deg;
+}
+html[data-dir="peeky"] .el-fx-show.is-edges .el-fx-sticker.is-rank .el-fx-sticker-big {
+  font-size: 37px;
+  line-height: 39px;
+}
+html[data-dir="peeky"] .el-fx-show.is-edges .el-fx-sticker.is-kind {
+  top: 40%;
+  right: -11.8%;
+  rotate: -6deg;
+}
+/* A format that can be either: its video sticker under the static one */
+html[data-dir="peeky"] .el-fx-show.is-edges .el-fx-sticker.is-kind.is-second {
+  top: 61%;
+  right: -9%;
+  rotate: 5deg;
+}
+html[data-dir="peeky"] .el-fx-show.is-edges .el-fx-sticker.is-place-0 {
+  top: 56.2%;
+  bottom: auto;
+  left: -10.5%;
+  right: auto;
+  rotate: 4deg;
+}
+html[data-dir="peeky"] .el-fx-show.is-edges .el-fx-sticker.is-place-1 {
+  top: 89.5%;
+  bottom: auto;
+  left: -13.9%;
+  right: auto;
+  rotate: -8deg;
+}
+html[data-dir="peeky"] .el-fx-show.is-edges .el-fx-sticker.is-funnel {
+  top: 89.7%;
+  bottom: auto;
+  left: auto;
+  right: -14.4%;
+  rotate: 7deg;
+}
+
+/* No places: the funnel moves to the left so both sides carry two */
+html[data-dir="peeky"] .el-fx-show.is-edges .el-fx-sticker.is-kind + .is-funnel {
+  top: 80%;
+  left: -70px;
+  right: auto;
+}
+
+/* A tablet: the ad bigger, the board a thin frame round it; the stickers stay inside the frame */
+@media (max-width: 1023px) {
+  html[data-dir="peeky"] .el-fx-show.is-edges {
+    padding: 24px;
+  }
+  html[data-dir="peeky"] .el-fx-show.is-edges .el-fx-sticker:is(.is-tier, .is-place-0, .is-place-1) { left: -18px; }
+  html[data-dir="peeky"] .el-fx-show.is-edges .el-fx-sticker:is(.is-rank, .is-kind, .is-kind.is-second, .is-funnel) { right: -18px; }
+  html[data-dir="peeky"] .el-fx-show.is-edges .el-fx-sticker.is-rank { top: -18px; }
+  html[data-dir="peeky"] .el-fx-show.is-edges .el-fx-sticker.is-kind + .is-funnel { left: -18px; right: auto; }
+}
+
+/* A phone: no board, the ad fills the column; the stickers are left out (phone.css) */
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-fx-show.is-edges {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  html[data-dir="peeky"] .el-fx-show.is-edges .el-fx-board-ad {
+    border-radius: 20px;
+  }
+}
+
+/* ═══════════ What each sticker means, under the sentence ═══════════ */
+/* Each sticker again: its mark as a 32px rounded square in the sticker's own colour pair (the platforms
+   are their own app icons, the same shape), its name, and one short line beside it */
+html[data-dir="peeky"] .el-fx-mean {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+html[data-dir="peeky"] .el-fx-mean-row {
+  display: grid;
+  grid-template-columns: 32px 140px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+}
+html[data-dir="peeky"] .el-fx-mean-mark {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--k, #f1f1ef);
+  color: var(--k-ink, var(--el-ink));
+}
+html[data-dir="peeky"] .el-fx-mean-mark.is-bare {
+  background: none;
+}
+/* A platform's own app icon fills the same 32px square, with the same corners, as the other marks */
+html[data-dir="peeky"] .el-fx-mean-mark.is-bare .el-fav,
+html[data-dir="peeky"] .el-fx-mean-mark.is-bare img {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 9px !important;
+}
+html[data-dir="peeky"] .el-fx-mean-mark svg {
+  width: 18px;
+  height: 18px;
+  color: inherit;
+  fill: currentColor;
+}
+html[data-dir="peeky"] .el-fx-mean-mark .el-cl-kind {
+  display: grid;
+  place-items: center;
+  background: none;
+  color: inherit;
+}
+/* ───── The key's colours: each fact its own colour, as two shades of it, --d the deep and --p the pale.
+   The squares are dark: the mark in the pale shade on the deep one. The board's stickers wear the same pair, so a
+   sticker and its row match. The key page (/key) shows them all. ───── */
+html[data-dir="peeky"] :is(.el-fx-mean-row, .el-fx-sticker).is-tier-S { --d: #552d00; --p: #ffdfb1; }
+html[data-dir="peeky"] :is(.el-fx-mean-row, .el-fx-sticker).is-tier-A { --d: #621e16; --p: #ffd4c9; }
+html[data-dir="peeky"] :is(.el-fx-mean-row, .el-fx-sticker).is-tier-B { --d: #532150; --p: #ffd4fb; }
+html[data-dir="peeky"] :is(.el-fx-mean-row, .el-fx-sticker).is-tier-C { --d: #323e00; --p: #deecb8; }
+html[data-dir="peeky"] :is(.el-fx-mean-row, .el-fx-sticker).is-tier-D { --d: #3f3823; --p: #ebe2c4; }
+html[data-dir="peeky"] :is(.el-fx-mean-row, .el-fx-sticker).is-rank { --d: #8a1446; --p: #ffd3e3; }
+html[data-dir="peeky"] .el-fx-mean-row.is-format { --d: #412963; --p: #ebdbff; }
+html[data-dir="peeky"] :is(.el-fx-mean-row, .el-fx-sticker).is-kind-static { --d: #0e4d24; --p: var(--el-sw-mint); }
+html[data-dir="peeky"] :is(.el-fx-mean-row, .el-fx-sticker).is-kind-video { --d: var(--el-sw-peri-ink); --p: var(--el-sw-peri); }
+html[data-dir="peeky"] :is(.el-fx-mean-row, .el-fx-sticker).is-funnel { --d: #004454; --p: #aef2fe; }
+/* Effort climbs the tiers' warm shades, gold to brick to berry, clear of the static's green beside it */
+html[data-dir="peeky"] .el-fx-mean-row.is-effort-1 { --d: #552d00; --p: #ffdfb1; }
+html[data-dir="peeky"] .el-fx-mean-row.is-effort-2 { --d: #621e16; --p: #ffd4c9; }
+html[data-dir="peeky"] .el-fx-mean-row.is-effort-3 { --d: #5e1c36; --p: #ffd2e3; }
+html[data-dir="peeky"] .el-fx-mean-row {
+  --k: var(--d, #f1f1ef);
+  --k-ink: var(--p, var(--el-ink));
+}
+html[data-dir="peeky"] .el-fx-mean-row.is-tier-S .el-fx-star {
+  color: currentColor;
+}
+/* A platform's app icon fills the square on its own ground, the logo centred */
+html[data-dir="peeky"] .el-fx-mean-row.is-places .el-fx-mean-mark {
+  background: none;
+}
+html[data-dir="peeky"] .el-appicon {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: inherit;
+}
+html[data-dir="peeky"] .el-appicon.is-white {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgb(19 19 19 / 0.1);
+}
+html[data-dir="peeky"] .el-appicon.is-black {
+  background: #000;
+}
+html[data-dir="peeky"] .el-appicon.is-linkedin {
+  background: #0073b2;
+}
+html[data-dir="peeky"] .el-appicon.is-snapchat {
+  background: #fffc00;
+}
+html[data-dir="peeky"] .el-appicon img {
+  border-radius: 0 !important;
+}
+html[data-dir="peeky"] .el-fx-mean-mark .el-cc-funnel rect {
+  fill: currentColor;
+  opacity: 0.35;
+}
+html[data-dir="peeky"] .el-fx-mean-mark .el-cc-funnel rect.is-on {
+  opacity: 1;
+}
+html[data-dir="peeky"] .el-fx-mean-num {
+  font: 900 13px/1 "Allo", var(--el-sans);
+  letter-spacing: -0.02em;
+}
+html[data-dir="peeky"] .el-fx-mean-text {
+  display: contents;
+}
+html[data-dir="peeky"] .el-fx-mean-name {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-fx-mean-says {
+  font-size: 14.5px;
+  line-height: 22px;
+  color: var(--el-ink-2);
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-fx-mean-row {
+    grid-template-columns: 32px minmax(0, 1fr);
+    row-gap: 0;
+    align-items: start;
+  }
+  html[data-dir="peeky"] .el-fx-mean-mark {
+    grid-row: span 2;
+    margin-top: 3px;
+  }
+  html[data-dir="peeky"] .el-fx-mean-says {
+    grid-column: 2;
+  }
+}

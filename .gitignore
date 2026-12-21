@@ -1,0 +1,15 @@
+/node_modules
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+npm-debug.log*
+.env*
+!.env.example
+.vercel
+.claude
+
+# Emails left while the site runs on this computer (src/app/waitlist.ts)
+/waitlist.txt

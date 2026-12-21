@@ -1,0 +1,315 @@
+/*
+  The landing page (landing.tsx): one screen, the words on the left and the demo's home screen on the right.
+  On a tablet and a phone the picture goes under the words.
+*/
+
+html[data-dir="peeky"] .el-ld {
+  --edge: clamp(32px, 4.4vw, 72px);
+  display: grid;
+  min-height: 100svh;
+  grid-template: auto 1fr / minmax(0, 33fr) minmax(0, 46fr);
+  align-items: center;
+  column-gap: clamp(36px, 4.4vw, 72px);
+  max-width: 1640px;
+  margin: 0 auto;
+  overflow: clip;
+  padding: 0 var(--edge) 32px;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-ld-bar {
+  grid-column: 1 / -1;
+  padding: 28px 0 24px;
+}
+html[data-dir="peeky"] .el-ld-bar .el-wordmark {
+  font-size: 26px;
+}
+
+/* The words */
+html[data-dir="peeky"] .el-ld-hero {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+html[data-dir="peeky"] .el-ld-title {
+  margin: 0;
+  font-size: clamp(36px, 3.7vw, 62px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+}
+/* Each sentence starts its own line and breaks evenly */
+html[data-dir="peeky"] .el-ld-title > span {
+  display: block;
+  text-wrap: balance;
+}
+html[data-dir="peeky"] .el-ld-sub {
+  margin: 22px 0 0;
+  max-width: 440px;
+  font-size: 17px;
+  line-height: 26px;
+  letter-spacing: -0.012em;
+  color: var(--el-ink-3);
+  text-wrap: balance;
+}
+
+/* "Coming soon", stuck on like the board's stickers (format-board.css): die-cut, its edge in its own pale shade */
+html[data-dir="peeky"] .el-ld-soon {
+  margin: 0 0 22px;
+  border: 5px solid #ffd3e3;
+  border-radius: 999px;
+  background: #8a1446;
+  padding: 9px 20px 10px;
+  font: 900 22px/26px "Allo", var(--el-sans);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: #ffd3e3;
+  rotate: -4deg;
+  filter: drop-shadow(0 1px 1px rgb(var(--el-shade-2) / 0.16)) drop-shadow(0 7px 12px rgb(var(--el-shade-2) / 0.12));
+}
+
+/* Waitlist and demo, one row of equal height */
+html[data-dir="peeky"] .el-ld-actions {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  gap: 10px;
+  margin-top: 32px;
+}
+html[data-dir="peeky"] .el-ld-form {
+  position: relative;
+  min-width: 0;
+  max-width: 404px;
+  flex: 1;
+}
+html[data-dir="peeky"] .el-ld-field {
+  display: flex;
+  height: 52px;
+  border-radius: 999px;
+  background: var(--el-input);
+  padding: 5px;
+  box-shadow: inset 0 0 0 1px var(--el-btn-line);
+  transition: box-shadow 120ms ease;
+}
+html[data-dir="peeky"] .el-ld-field:focus-within {
+  box-shadow: inset 0 0 0 1px var(--el-ink-4);
+}
+html[data-dir="peeky"] .el-ld-input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: none;
+  padding: 0 12px 0 17px;
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: -0.012em;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-ld-input:is(:focus, :focus-visible) {
+  outline: none;
+}
+html[data-dir="peeky"] .el-ld-input::placeholder {
+  color: var(--el-ink-3);
+  opacity: 1;
+}
+html[data-dir="peeky"] :is(.el-ld-join, .el-ld-demo) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  transition:
+    background-color 120ms ease,
+    transform 140ms var(--el-ease-out);
+}
+html[data-dir="peeky"] .el-ld-join {
+  background: var(--el-black);
+  padding: 0 18px;
+  color: var(--el-on-black);
+}
+html[data-dir="peeky"] .el-ld-demo {
+  height: 52px;
+  background: var(--el-fill);
+  padding: 0 22px;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] :is(.el-ld-join, .el-ld-demo):active {
+  transform: scale(0.97);
+}
+/* Under the field and out of the row, so the page does not jump when it shows */
+html[data-dir="peeky"] .el-ld-failure {
+  text-wrap: balance;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 18px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  color: var(--el-ink-2);
+}
+/* The field's own place and size once they are on the list, in the green the headings use for a tick */
+html[data-dir="peeky"] .el-ld-joined {
+  --from: 0;
+  display: flex;
+  max-width: 404px;
+  flex: 1;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--el-w-green);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  animation: el-ld-up 200ms ease both;
+}
+
+/* The demo's home screen: the picture itself, with its own corners and a hairline, in no frame */
+html[data-dir="peeky"] .el-ld-home {
+  display: block;
+  justify-self: end;
+  /* On a short window it gets narrower instead of running off the foot of the screen */
+  width: min(100%, (100svh - 150px) * 1.405);
+  border-radius: 18px;
+  box-shadow: 0 24px 64px -24px rgb(var(--el-shade-2) / 0.22);
+  transition: transform 160ms var(--el-ease-out);
+}
+html[data-dir="peeky"] .el-ld-home:active {
+  transform: scale(0.99);
+}
+html[data-dir="peeky"] .el-ld-home picture {
+  display: block;
+}
+html[data-dir="peeky"]:not([data-theme="dark"]) .el-ld-home .is-dark,
+html[data-dir="peeky"][data-theme="dark"] .el-ld-home .is-light {
+  display: none;
+}
+html[data-dir="peeky"] .el-ld-home-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  outline: 1px solid rgb(var(--el-hair-k) / 0.1);
+  outline-offset: -1px;
+}
+
+/* The entrance, once: the headline leads, the line and the buttons follow closer behind, the picture comes up beside them, and the sticker goes on last */
+@keyframes el-ld-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--from));
+  }
+}
+@keyframes el-ld-stick {
+  from {
+    opacity: 0;
+    scale: 1.14;
+    rotate: 3deg;
+  }
+}
+html[data-dir="peeky"] .el-ld-title {
+  --from: 20px;
+  animation: el-ld-up 560ms var(--el-ease-out) backwards;
+}
+html[data-dir="peeky"] .el-ld-sub {
+  --from: 12px;
+  animation: el-ld-up 520ms var(--el-ease-out) 70ms backwards;
+}
+html[data-dir="peeky"] .el-ld-actions {
+  --from: 8px;
+  animation: el-ld-up 480ms var(--el-ease-out) 120ms backwards;
+}
+html[data-dir="peeky"] .el-ld-home {
+  --from: 36px;
+  animation: el-ld-up 720ms var(--el-ease-out) 140ms backwards;
+}
+html[data-dir="peeky"] .el-ld-soon {
+  animation: el-ld-stick 260ms var(--el-ease-out) 620ms backwards;
+}
+
+/* A small laptop: the field keeps its width and the demo button goes under it */
+@media (min-width: 1001px) and (max-width: 1200px) {
+  html[data-dir="peeky"] .el-ld-actions {
+    flex-wrap: wrap;
+  }
+  html[data-dir="peeky"] :is(.el-ld-form, .el-ld-joined) {
+    flex-basis: 100%;
+  }
+}
+
+/* Between a phone and a laptop: the picture under the words, as wide as the page */
+@media (max-width: 1000px) {
+  html[data-dir="peeky"] .el-ld {
+    grid-template: auto auto auto / minmax(0, 1fr);
+    align-items: start;
+    row-gap: 48px;
+    padding-bottom: 48px;
+  }
+  html[data-dir="peeky"] .el-ld-bar {
+    padding-bottom: 0;
+  }
+  html[data-dir="peeky"] .el-ld-title {
+    font-size: clamp(27px, 8.7vw, 56px);
+    line-height: 1.1;
+  }
+  html[data-dir="peeky"] .el-ld-home {
+    width: 100%;
+  }
+}
+@media (max-width: 760px) {
+  html[data-dir="peeky"] .el-ld {
+    --edge: 20px;
+    row-gap: 40px;
+    padding-bottom: 32px;
+  }
+  html[data-dir="peeky"] .el-ld-bar {
+    padding-top: 22px;
+  }
+  html[data-dir="peeky"] .el-ld-soon {
+    margin-bottom: 20px;
+    border-width: 4px;
+    padding: 7px 16px 8px;
+    font-size: 18px;
+    line-height: 22px;
+  }
+  html[data-dir="peeky"] .el-ld-sub {
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 23px;
+  }
+  html[data-dir="peeky"] .el-ld-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 26px;
+  }
+  html[data-dir="peeky"] :is(.el-ld-form, .el-ld-joined) {
+    max-width: none;
+    flex: none;
+  }
+  html[data-dir="peeky"] :is(.el-ld-home, .el-ld-home-img) {
+    border-radius: 24px;
+  }
+  /* Here the demo button sits right under the field, so the line takes its own room */
+  html[data-dir="peeky"] .el-ld-failure {
+    position: static;
+    margin: 8px 18px 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-dir="peeky"] :is(.el-ld-title, .el-ld-sub, .el-ld-actions, .el-ld-home, .el-ld-soon, .el-ld-joined) {
+    animation: none;
+  }
+  html[data-dir="peeky"] :is(.el-ld-home, .el-ld-join, .el-ld-demo) {
+    transition-property: background-color;
+  }
+}

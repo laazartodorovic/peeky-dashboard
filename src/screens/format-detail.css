@@ -1,0 +1,17 @@
+/*
+  The format page's spinner for New concept while it writes. The page's own styles are in format-board.css.
+*/
+
+html[data-dir="peeky"] .el-fd2-spin {
+  animation: el-fd2-spin 900ms linear infinite;
+}
+@keyframes el-fd2-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-dir="peeky"] .el-fd2-spin {
+    animation: none;
+  }
+}

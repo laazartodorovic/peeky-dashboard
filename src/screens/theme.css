@@ -1,0 +1,2979 @@
+/*
+  The look: type, colours, cards and charts.
+
+  Canvas    white page; sidebar #fafafa with a #e6e6e6 hairline; top bar 48px, #f0f0f0 hairline.
+  Sidebar   244px. Items 32px, radius 8, 14px #404042 with 16px thin outline icons; the current
+            one #efefef and black. Group labels plain grey sentence case ("Pinned", "Monitor").
+            The product switcher is a white 36px button with a hairline and a faint shadow.
+  Type      Inter. Greeting 30/36 700 -0.03em; section 18/26 600; body 14/20; the grey line
+            above the greeting 15px; metric labels 13px grey, metric values 24/30 500.
+  Ink       black titles, #1c1c1e text, #404042 sidebar text, #64636a secondary, #9a999f faint.
+  Fills     #f4f4f4 for tiles and bars, #efefef for the current item, #f5f5f5 for row hover.
+  Cards     radius 16, a #e9e9e9 hairline plus a faint 5px halo, never a card inside a card.
+  Buttons   white, 32px, radius 10, a #e4e4e7 hairline; small ones 28px, radius 8. Pills are
+            fully round. Black is kept for the one "New"-style tag.
+  Colour    only in the gradient orbs (voices there, findings here).
+
+  Every rule is scoped to html[data-dir="peeky"]. The dark theme (theme-dark.css) gives these tokens dark values.
+*/
+
+html[data-dir="peeky"] {
+  --el-bg: #ffffff;
+  --el-side: #fafafa;
+  --el-side-line: #e6e6e6;
+  --el-line: #ececec;
+  --el-line-soft: #f0f0f0;
+  --el-btn-line: #e4e4e7;
+  --el-btn-line-hover: #d4d4d8;
+  --el-fill: #f4f4f4;
+  --el-fill-2: #efefef;
+  --el-fill-3: #e9e9e9;
+  --el-hover: #f5f5f5;
+  --el-ink: #000000;
+  --el-ink-1: #1c1c1e;
+  --el-ink-2: #404042;
+  --el-ink-3: #64636a;
+  --el-ink-4: #9a999f;
+  --el-black: #1b1b1b;
+  --el-card-shadow: 0 0 0 1px #e9e9e9, 0 1px 2px rgba(0, 0, 0, 0.03), 0 0 0 5px rgba(0, 0, 0, 0.022);
+  --el-btn-shadow: 0 0 0 1px var(--el-btn-line), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --el-btn-shadow-hover: 0 0 0 1px var(--el-btn-line-hover), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --el-pop-shadow: 0 0 0 1px rgb(var(--el-hair-k) / 0.07), 0 12px 32px -10px rgba(0, 0, 0, 0.18), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
+  /* Hairlines and shadows as channels, so each rule keeps its own strength */
+  --el-hair: 63 64 68;
+  --el-hair-k: 0 0 0;
+  --el-shade: 63 64 68;
+  --el-shade-2: 40 40 52;
+  /* Grounds: a box on the page, a menu or dialog, a raised part (the open segment, a button in a box), a field */
+  --el-box: #fff;
+  --el-menu: #fff;
+  --el-lift: #fff;
+  --el-input: #fff;
+  /* On the black button */
+  --el-on-black: #fff;
+  --el-black-hover: #000;
+  /* Fills and their hovers */
+  --el-fill-0: #fafafa;
+  --el-fill-hover: #ececec;
+  --el-nav-hover: #f1f1f1;
+  --el-bar-hover: #c9c9cd;
+  --el-chip: #f1f1ef;
+  --el-chip-hover: #e8e8e5;
+  --el-chip-soft: #f4f4f2;
+  /* The boards and the line the script runs down */
+  --el-board: #f7f6f2;
+  --el-stage: #f6f6f7;
+  --el-rail: #ebeae6;
+  --el-rail-ring: #e3e2de;
+  /* Over a picture, behind a dialog */
+  --el-glass: rgba(255, 255, 255, 0.88);
+  --el-scrim: rgba(246, 246, 247, 0.55);
+  /* Washes, each with its hover, and the inks that sit on them */
+  --el-w-green: oklch(97.9% 0.021 166.113);
+  --el-w-green-2: oklch(95% 0.052 163.051);
+  --el-w-blue: oklch(97.7% 0.013 236.62);
+  --el-w-blue-2: oklch(95.1% 0.026 236.824);
+  --el-blue-ink: oklch(39.1% 0.09 240.876);
+  --el-w-amber: oklch(98.7% 0.022 95.277);
+  --el-w-amber-2: oklch(96.2% 0.059 95.617);
+  --el-w-red: oklch(97.1% 0.013 17.38);
+  --el-w-red-2: oklch(93.6% 0.032 17.717);
+  --el-w-violet: oklch(97.7% 0.014 308.299);
+  --el-violet-ink: oklch(38.1% 0.176 304.987);
+  --el-w-who: oklch(97.4% 0.016 293.8);
+  --el-w-who-2: oklch(94.6% 0.034 294.6);
+  --el-w-made: oklch(95% 0.05 162.48);
+  --el-made-ink: oklch(37% 0.09 162.48);
+  --el-made-ink-2: oklch(45% 0.1 162.48);
+  --el-w-alert: #fef2f2;
+  --el-alert-ink: #991b1b;
+  --el-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --el-ease: cubic-bezier(0.2, 0, 0, 1);
+  /* Anything that enters or answers a press: fast off the mark, then a long settle */
+  --el-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  background: var(--el-bg);
+}
+html[data-dir="peeky"] body,
+html[data-dir="peeky"] .dir-scope {
+  background: var(--el-bg);
+}
+
+/* ───────── Base ───────── */
+
+html[data-dir="peeky"] .el-app {
+  min-height: 100dvh;
+  font-family: var(--el-sans);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--el-ink-1);
+  background: var(--el-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+html[data-dir="peeky"] .el-app :focus-visible {
+  outline: 2px solid var(--el-black);
+  outline-offset: 2px;
+}
+html[data-dir="peeky"] .el-faint {
+  color: var(--el-ink-4);
+}
+
+/* ───────── Shell ───────── */
+
+html[data-dir="peeky"] .el-side {
+  display: none;
+}
+html[data-dir="peeky"] .el-col {
+  min-width: 0;
+}
+html[data-dir="peeky"] .el-main {
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  html[data-dir="peeky"] .el-app {
+    display: grid;
+    grid-template-columns: 244px minmax(0, 1fr);
+  }
+  html[data-dir="peeky"] .el-side {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    height: 100dvh;
+    flex-direction: column;
+    background: var(--el-side);
+    border-right: 1px solid var(--el-side-line);
+  }
+  html[data-dir="peeky"] .el-menu-btn,
+  html[data-dir="peeky"] .el-top-logo {
+    display: none !important;
+  }
+}
+
+html[data-dir="peeky"] .el-side-top {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 52px;
+  padding: 0 10px 0 18px;
+}
+html[data-dir="peeky"] .el-logo {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  transition: opacity 140ms ease;
+}
+html[data-dir="peeky"] .el-logo:hover {
+  opacity: 0.72;
+}
+html[data-dir="peeky"] .el-side-switch {
+  flex: none;
+  padding: 2px 10px 14px;
+}
+html[data-dir="peeky"] .el-side-scroll {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+  padding: 0 10px 28px;
+  scrollbar-width: thin;
+}
+
+/* The brand switcher. */
+html[data-dir="peeky"] .el-switch {
+  display: flex;
+  width: 100%;
+  height: 36px;
+  align-items: center;
+  gap: 9px;
+  border-radius: 10px;
+  background: var(--el-box);
+  padding: 0 9px 0 11px;
+  box-shadow: 0 0 0 1px var(--el-side-line), 0 1px 2px rgba(0, 0, 0, 0.04);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--el-ink);
+  cursor: pointer;
+  transition: box-shadow 140ms ease;
+}
+html[data-dir="peeky"] .el-switch:hover,
+html[data-dir="peeky"] .el-switch[aria-expanded="true"] {
+  box-shadow: 0 0 0 1px var(--el-btn-line-hover), 0 1px 3px rgba(0, 0, 0, 0.07);
+}
+html[data-dir="peeky"] .el-switch-chev {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--el-ink-3);
+}
+
+html[data-dir="peeky"] .el-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+html[data-dir="peeky"] .el-nav-item {
+  display: flex;
+  height: 32px;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  padding: 0 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--el-ink-2);
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+html[data-dir="peeky"] .el-nav-item:hover {
+  background: var(--el-nav-hover);
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-nav-item.is-current {
+  background: var(--el-fill-2);
+  color: var(--el-ink);
+  font-weight: 500;
+}
+html[data-dir="peeky"] .el-nav-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+html[data-dir="peeky"] .el-group {
+  padding: 0 8px 4px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--el-ink-3);
+}
+
+/* Top bar */
+html[data-dir="peeky"] .el-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  height: 52px;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--el-line-soft);
+  background: color-mix(in srgb, var(--el-bg) 94%, transparent);
+  padding: 0 12px 0 8px;
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+}
+@media (min-width: 1024px) {
+  html[data-dir="peeky"] .el-top {
+    padding: 0 16px 0 24px;
+  }
+}
+html[data-dir="peeky"] .el-icon-btn {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--el-ink-2);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+html[data-dir="peeky"] .el-icon-btn:hover {
+  background: var(--el-hover);
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-top-logo {
+  margin-left: 2px;
+}
+html[data-dir="peeky"] .el-crumbs {
+  display: none;
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  html[data-dir="peeky"] .el-crumbs {
+    display: block;
+  }
+}
+html[data-dir="peeky"] .el-crumbs ol {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+html[data-dir="peeky"] .el-crumbs li {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-crumbs li[aria-current="page"] {
+  color: var(--el-ink);
+  font-weight: 500;
+}
+html[data-dir="peeky"] .el-crumb-sep {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--el-ink-4);
+}
+html[data-dir="peeky"] .el-avatar {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--el-fill-2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--el-ink-2);
+}
+html[data-dir="peeky"] .el-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Menus */
+html[data-dir="peeky"] .el-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  z-index: 50;
+  width: 260px;
+  max-width: calc(100vw - 24px);
+  border-radius: 12px;
+  background: var(--el-menu);
+  padding: 4px;
+  box-shadow: var(--el-pop-shadow);
+  animation: peeky-pop-in 140ms var(--el-ease);
+}
+html[data-dir="peeky"] .el-pop.is-left {
+  left: 0;
+}
+html[data-dir="peeky"] .el-pop.is-right {
+  right: 0;
+}
+html[data-dir="peeky"] .el-pop.is-stretch {
+  left: 0;
+  right: 0;
+  width: auto;
+}
+@keyframes peeky-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+html[data-dir="peeky"] .el-pop-brand {
+  padding: 8px 10px 10px;
+}
+html[data-dir="peeky"] .el-pop-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+html[data-dir="peeky"] .el-pop-brand .el-fav {
+  margin-top: 1px;
+}
+/* Another bundled company in the brand menu: the same row as the current one, a button that hovers. */
+html[data-dir="peeky"] .el-pop-brand.is-other {
+  width: 100%;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+html[data-dir="peeky"] .el-pop-brand.is-other:hover {
+  background: var(--el-hover);
+}
+html[data-dir="peeky"] .el-pop-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-pop-detail {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-pop-check {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 2px;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-pop-sep {
+  height: 1px;
+  margin: 4px -4px;
+  background: var(--el-line-soft);
+}
+html[data-dir="peeky"] .el-pop-item {
+  display: flex;
+  width: 100%;
+  min-height: 32px;
+  align-items: center;
+  gap: 9px;
+  border-radius: 8px;
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--el-ink-1);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+html[data-dir="peeky"] .el-pop-item:hover {
+  background: var(--el-hover);
+}
+html[data-dir="peeky"] .el-pop-item.is-quiet {
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-pop-item.is-quiet:hover {
+  color: var(--el-ink);
+}
+/* Add brand in the demo, once clicked: the row says why not */
+html[data-dir="peeky"] .el-pop-item.is-told {
+  padding: 8px 10px;
+  background: none;
+  cursor: default;
+}
+html[data-dir="peeky"] .el-pop-told {
+  min-width: 0;
+  animation: el-pop-told 180ms var(--el-ease-out) both;
+}
+@keyframes el-pop-told {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+html[data-dir="peeky"] .el-pop-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* Phone drawer */
+html[data-dir="peeky"] .el-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+}
+html[data-dir="peeky"] .el-drawer-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.22);
+  cursor: default;
+  animation: peeky-fade 200ms ease;
+}
+html[data-dir="peeky"] .el-drawer-sheet {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  width: min(300px, 86vw);
+  flex-direction: column;
+  background: var(--el-side);
+  box-shadow: 0 0 48px -12px rgba(0, 0, 0, 0.28);
+  animation: peeky-slide 240ms var(--el-ease);
+}
+@keyframes peeky-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes peeky-slide {
+  from {
+    opacity: 0.4;
+    transform: translateX(24px);
+  }
+}
+
+/* Favicons stand bare. A letter takes their place until one loads. */
+html[data-dir="peeky"] .el-fav {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-fav-img {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+html[data-dir="peeky"] .el-fav-img img[data-testid="site-icon"] {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 3px;
+  object-fit: contain;
+}
+html[data-dir="peeky"] .el-fav-img [data-testid="site-icon-missing"] {
+  display: none;
+}
+html[data-dir="peeky"] .el-fav:has(img[data-testid="site-icon"]) > .el-fav-letter {
+  visibility: hidden;
+}
+
+/* ───────── Page ───────── */
+
+html[data-dir="peeky"] .el-page {
+  container-type: inline-size;
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  flex-direction: column;
+  gap: 48px;
+  margin: 0 auto;
+  /* The page ends a step under its last section, so a scroll stops there and not in empty space */
+  padding: 28px 20px 48px;
+}
+@media (min-width: 768px) {
+  html[data-dir="peeky"] .el-page {
+    padding: 44px 48px 64px;
+  }
+}
+
+/* Buttons */
+html[data-dir="peeky"] .el-btn {
+  display: inline-flex;
+  height: 32px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 10px;
+  background: var(--el-box);
+  padding: 0 12px;
+  box-shadow: var(--el-btn-shadow);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--el-ink);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+html[data-dir="peeky"] .el-btn:hover {
+  background: var(--el-fill-0);
+  box-shadow: var(--el-btn-shadow-hover);
+}
+html[data-dir="peeky"] .el-btn-sm {
+  height: 28px;
+  gap: 5px;
+  border-radius: 8px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+html[data-dir="peeky"] .el-btn-icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--el-ink-2);
+}
+html[data-dir="peeky"] .el-btn-sm .el-btn-icon {
+  width: 13px;
+  height: 13px;
+}
+/* The way back (format and concept pages): the arrow in its word's own colour and weight, as one piece */
+html[data-dir="peeky"] :is(.el-kv-backbtn, .el-fx-back) .el-btn-icon {
+  width: 14px;
+  height: 14px;
+  color: currentColor;
+}
+html[data-dir="peeky"] .el-spin {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  animation: peeky-spin 900ms linear infinite;
+}
+@keyframes peeky-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+html[data-dir="peeky"] .el-unit {
+  margin-left: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--el-ink-3);
+}
+
+/* Sections */
+html[data-dir="peeky"] .el-sec {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+}
+html[data-dir="peeky"] .el-sec-head {
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+html[data-dir="peeky"] .el-h2 {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.015em;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-count {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--el-ink-4);
+}
+html[data-dir="peeky"] .el-sec-note {
+  font-size: 13px;
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-empty {
+  font-size: 14px;
+  color: var(--el-ink-3);
+}
+
+/* Make next: grey thumbnail tiles, like "Voice Design" / "Clone your Voice". */
+html[data-dir="peeky"] .el-make {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+html[data-dir="peeky"] .el-make-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 16px;
+  border-radius: 12px;
+}
+html[data-dir="peeky"] .el-img {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--el-fill);
+}
+html[data-dir="peeky"] .el-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+html[data-dir="peeky"] .el-make-thumb {
+  width: 116px;
+  height: 86px;
+  flex: none;
+  border-radius: 14px;
+}
+html[data-dir="peeky"] .el-make-thumb img {
+  transition: transform 260ms var(--el-ease);
+}
+html[data-dir="peeky"] .el-make-row:hover .el-make-thumb img {
+  transform: scale(1.04);
+}
+html[data-dir="peeky"] .el-make-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-make-row:hover .el-make-title {
+  text-decoration: underline;
+  text-decoration-color: var(--el-ink-4);
+  text-underline-offset: 3px;
+}
+@media (max-width: 480px) {
+  html[data-dir="peeky"] .el-make-thumb {
+    width: 96px;
+    height: 72px;
+    border-radius: 12px;
+  }
+}
+
+/* 5. Competitors: the "Top called paths" card. */
+html[data-dir="peeky"] .el-card {
+  border-radius: 16px;
+  background: var(--el-box);
+  padding: 18px 16px 16px;
+  box-shadow: var(--el-card-shadow);
+}
+@media (min-width: 768px) {
+  html[data-dir="peeky"] .el-card {
+    padding: 20px 22px 18px;
+  }
+}
+/* The black "New" tag. */
+html[data-dir="peeky"] .el-pill {
+  display: inline-flex;
+  height: 20px;
+  flex: none;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--el-black);
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--el-on-black);
+}
+html[data-dir="peeky"] .el-review {
+  justify-self: end;
+}
+html[data-dir="peeky"] .el-review-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-right: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--el-ink-1);
+}
+html[data-dir="peeky"] .el-star {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  fill: currentColor;
+}
+
+/* ───────── Motion ───────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-dir="peeky"] .el-app *,
+  html[data-dir="peeky"] .el-app *::before,
+  html[data-dir="peeky"] .el-app *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html[data-dir="peeky"] .el-make-row:hover .el-make-thumb img {
+    transform: none;
+  }
+}
+
+/* ───────── The narrow grid, ─────────
+   One 598px column (550px of content), centred in the window rather than in the space beside
+   the sidebar. The pairs stack; the four numbers still sit in
+   one row once the column is wide enough. */
+html[data-dir="peeky"] .el-page {
+  max-width: 598px;
+}
+@media (min-width: 768px) {
+  html[data-dir="peeky"] .el-page {
+    padding: 40px 24px 64px;
+  }
+}
+@media (min-width: 1024px) {
+  html[data-dir="peeky"] .el-page {
+    margin-right: auto;
+    margin-left: max(0px, calc((100vw - 598px) / 2 - 244px));
+  }
+}
+
+/* ═══════════ Lighter type, a chart, findings by rival, a plain list ═══════════ */
+html[data-dir="peeky"] .el-h2 {
+  font-weight: 500;
+}
+html[data-dir="peeky"] .el-pill {
+  background: var(--el-fill);
+  color: var(--el-ink-2);
+}
+
+/* Competitors as a plain list */
+html[data-dir="peeky"] .el-list-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 76px 48px 80px;
+  align-items: center;
+  column-gap: 12px;
+}
+html[data-dir="peeky"] .el-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 6px -8px 0;
+}
+html[data-dir="peeky"] .el-list.is-clipped {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), rgba(0, 0, 0, 0.28));
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), rgba(0, 0, 0, 0.28));
+}
+html[data-dir="peeky"] .el-list-row {
+  position: relative;
+  min-height: 44px;
+  border-radius: 10px;
+  padding: 6px 8px;
+  transition: background-color 120ms ease;
+}
+html[data-dir="peeky"] .el-list-row:hover {
+  background: var(--el-hover);
+}
+html[data-dir="peeky"] .el-list-who {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-list-who::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+html[data-dir="peeky"] .el-list-row.is-quiet .el-list-who {
+  font-weight: 400;
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-list-num {
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--el-ink-1);
+  text-align: right;
+}
+html[data-dir="peeky"] .el-list-row.is-quiet .el-list-num {
+  font-size: 13px;
+  color: var(--el-ink-4);
+}
+html[data-dir="peeky"] .el-list-pct {
+  font-size: 13px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--el-ink-3);
+  text-align: right;
+}
+html[data-dir="peeky"] .el-list-row .el-review {
+  position: relative;
+  z-index: 1;
+  justify-self: end;
+}
+
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-list-row {
+    grid-template-columns: minmax(0, 1fr) 64px 72px;
+  }
+  html[data-dir="peeky"] .el-list-pct {
+    display: none;
+  }
+}
+
+/* No top bar on desktop: the breadcrumb said what the sidebar already shows. The account moves
+   to the foot of the sidebar; on a phone the bar stays, it holds the menu button. */
+@media (min-width: 1024px) {
+  html[data-dir="peeky"] .el-top {
+    display: none;
+  }
+}
+html[data-dir="peeky"] .el-side-foot {
+  flex: none;
+  border-top: 1px solid var(--el-line-soft);
+  padding: 10px;
+}
+html[data-dir="peeky"] .el-account-row {
+  display: flex;
+  width: 100%;
+  height: 40px;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  padding: 0 8px 0 6px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--el-ink-2);
+  transition: background-color 120ms ease;
+}
+html[data-dir="peeky"] .el-account-row:hover,
+html[data-dir="peeky"] .el-account-row[aria-expanded="true"] {
+  background: var(--el-fill-2);
+}
+html[data-dir="peeky"] .el-account-row .el-avatar {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  font-size: 12px;
+}
+html[data-dir="peeky"] .el-pop.is-up {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+html[data-dir="peeky"] .el-sec.el-todo {
+  gap: 14px;
+  border-radius: 16px;
+  background:
+    radial-gradient(90% 120% at 0% 0%, rgba(124, 58, 237, 0.07), transparent 62%),
+    radial-gradient(80% 120% at 100% 0%, rgba(14, 165, 233, 0.07), transparent 60%),
+    var(--el-box);
+  padding: 22px 24px 24px;
+  box-shadow: var(--el-card-shadow);
+}
+
+/* Make next: the hook under the title, the format last */
+html[data-dir="peeky"] .el-make-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--el-ink-3);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-sec.el-todo {
+    padding: 18px;
+  }
+}
+
+/* ═══════════ The warm details ═══════════
+   Tailwind orange for the warmth (the cream banner, the half-moon, the "Got it!" pill, the top
+   column), teal, amber and emerald only in the numbers' icons, emerald-700 for the figures in
+   the advice. What to do is a grey spotlight; its figures sit in a strip divided by hairlines,
+   not in boxes of their own. */
+html[data-dir="peeky"] {
+  --el-o50: oklch(98% 0.016 73.684);
+  --el-o100: oklch(95.4% 0.038 75.164);
+  --el-o300: oklch(83.7% 0.128 66.29);
+  --el-o400: oklch(75% 0.183 55.934);
+  --el-o950: oklch(26.6% 0.079 36.259);
+  --el-teal: oklch(70.4% 0.14 182.503);
+  --el-amber: oklch(82.8% 0.189 84.429);
+  --el-emerald: oklch(69.6% 0.17 162.48);
+  /* The filled discs: what works, what fails, an offer (and in a sentence), who it is for, not done yet; and the
+     tick, cross or dot inside them */
+  --el-disc-ok: var(--el-emerald);
+  --el-disc-no: oklch(70.4% 0.191 22.216);
+  --el-disc-offer: var(--el-amber);
+  --el-disc-offer-say: oklch(79.5% 0.184 86.047);
+  --el-disc-who: oklch(70.2% 0.183 293.541);
+  --el-disc-off: var(--el-ink-4);
+  --el-disc-mark: #fff;
+  --el-green-ink: oklch(50.8% 0.118 165.612);
+  --el-spot: oklch(97% 0 0);
+  --el-spot-line: rgb(var(--el-hair-k) / 0.08);
+}
+html[data-dir="peeky"] .el-sec {
+  scroll-margin-top: 24px;
+}
+html[data-dir="peeky"] .el-pill {
+  background: var(--el-o100);
+  color: var(--el-o950);
+}
+html[data-dir="peeky"] .el-fig {
+  font-weight: 500;
+  color: var(--el-green-ink);
+}
+
+/* ═══════════ Live ads as one bar ═══════════
+   One bar, a rounded segment per rival with a 3px gap, then legend chips (a dot, the name,
+   the number) on a soft grey pill. Pointing at either lights the pair and dims the rest.
+   Colours are the chart colours below, the leader in blue. */
+html[data-dir="peeky"] {
+  /* Chart colours: the cool ones among the sticker colours, blue, green, violet and teal,
+     each at least 3:1 against white so a bar, a dot or a slice reads on the page; neighbours differ in hue or
+     clearly in depth. theme-dark.css has their dark ten. */
+  --el-c0: #2c3dfc;
+  --el-c1: #3f9d52;
+  --el-c2: #9874fd;
+  --el-c3: #0c0f59;
+  --el-c4: #159aa3;
+  --el-c5: #5a37c8;
+  --el-c6: #113d2e;
+  --el-c7: #4a8fd6;
+  --el-c8: #2f7d5c;
+  --el-c9: #13236e;
+}
+html[data-dir="peeky"] .el-meter {
+  display: flex;
+  height: 40px;
+  gap: 3px;
+  margin-top: 20px;
+}
+html[data-dir="peeky"] .el-meter-seg {
+  flex: 0 1 0;
+  min-width: 5px;
+  border-radius: 7px;
+  background: var(--c);
+  transition: opacity 160ms ease, transform 160ms var(--el-ease);
+}
+html[data-dir="peeky"] .el-meter-seg:hover,
+html[data-dir="peeky"] .el-meter-seg:focus-visible {
+  transform: scaleY(1.08);
+}
+html[data-dir="peeky"] .el-meter-seg.is-dim {
+  opacity: 0.32;
+}
+html[data-dir="peeky"] .el-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+html[data-dir="peeky"] .el-legend-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--c);
+}
+
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-meter {
+    height: 32px;
+    gap: 2px;
+  }
+  html[data-dir="peeky"] .el-meter-seg {
+    min-width: 4px;
+    border-radius: 6px;
+  }
+}
+
+/* Cards: one plain hairline (Tailwind neutral-200), no second ring or halo around it */
+html[data-dir="peeky"] {
+  --el-card-shadow: inset 0 0 0 1px oklch(92.2% 0 0);
+}
+
+/* ═══════════ Competitors: the meter and its list in one card ═══════════ */
+html[data-dir="peeky"] .el-rivals-top {
+  padding-bottom: 24px;
+}
+html[data-dir="peeky"] .el-rivals-top .el-meter {
+  margin-top: 18px;
+}
+html[data-dir="peeky"] .el-list-row {
+  transition: background-color 120ms ease, opacity 160ms ease;
+}
+html[data-dir="peeky"] .el-list-row.is-dim {
+  opacity: 0.38;
+}
+html[data-dir="peeky"] .el-list-pct {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+html[data-dir="peeky"] .el-list-pct .el-legend-dot {
+  width: 7px;
+  height: 7px;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-list-pct {
+    display: none;
+  }
+}
+
+/* ═══════════ Findings as cards ═══════════
+   Each section led by its coloured disc (green works, red fails, amber offer), like the icons
+   in the numbers. A card: rival and source on top, the point, the reason, and the stored ad's
+   words set off by a rule in the section's colour. */
+html[data-dir="peeky"] .el-finds {
+  --tone: var(--el-emerald);
+}
+html[data-dir="peeky"] .el-finds.is-fails {
+  --tone: oklch(70.4% 0.191 22.216);
+}
+html[data-dir="peeky"] .el-finds.is-offer {
+  --tone: var(--el-amber);
+}
+html[data-dir="peeky"] .el-find {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  border-radius: 16px;
+  background: var(--el-box);
+  padding: 16px 18px 18px;
+  text-align: left;
+  box-shadow: var(--el-card-shadow);
+  transition: box-shadow 140ms ease;
+}
+html[data-dir="peeky"] .el-find:hover {
+  box-shadow: inset 0 0 0 1px oklch(87% 0 0);
+}
+
+/* The sidebar as white negative space: no fill, no right border, no line above the account */
+@media (min-width: 1024px) {
+  html[data-dir="peeky"] .el-side {
+    background: var(--el-bg);
+    border-right: 0;
+  }
+}
+html[data-dir="peeky"] .el-drawer-sheet {
+  background: var(--el-bg);
+}
+html[data-dir="peeky"] .el-side-foot {
+  border-top: 0;
+}
+
+/* Every button fully rounded */
+html[data-dir="peeky"] .el-btn,
+html[data-dir="peeky"] .el-btn-sm,
+html[data-dir="peeky"] .el-switch,
+html[data-dir="peeky"] .el-icon-btn,
+html[data-dir="peeky"] .el-account-row {
+  border-radius: 999px;
+}
+html[data-dir="peeky"] .el-btn {
+  padding-right: 14px;
+  padding-left: 14px;
+}
+html[data-dir="peeky"] .el-btn-sm {
+  padding-right: 11px;
+  padding-left: 11px;
+}
+
+/* ═══════════ Findings: tabs for a heading ═══════════ */
+html[data-dir="peeky"] .el-finds {
+  gap: 10px;
+  scroll-margin-top: 24px;
+}
+html[data-dir="peeky"] .el-frow {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 132px 16px;
+  align-items: center;
+  column-gap: 14px;
+}
+html[data-dir="peeky"] .el-frow {
+  width: 100%;
+  min-height: 64px;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+html[data-dir="peeky"] .el-frow:hover {
+  background: var(--el-hover);
+}
+html[data-dir="peeky"] .el-frow-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+html[data-dir="peeky"] .el-frow-icon.is-ads {
+  color: var(--el-o400);
+}
+html[data-dir="peeky"] .el-frow-icon.is-reviews {
+  color: var(--el-amber);
+  fill: currentColor;
+}
+html[data-dir="peeky"] .el-frow-icon.is-site {
+  color: var(--el-teal);
+}
+
+/* Phone: the source column folds into a line under the reason */
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-frow {
+    grid-template-columns: 22px minmax(0, 1fr) 14px;
+    column-gap: 12px;
+  }
+}
+
+/* Competitors without a box: the meter and the list sit on the page */
+html[data-dir="peeky"] .el-card.el-rivals-card {
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* ═══════════ Findings as folds, without boxes ═══════════ */
+html[data-dir="peeky"] .el-folds {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--el-line-soft);
+}
+html[data-dir="peeky"] .el-fold {
+  border-bottom: 1px solid var(--el-line-soft);
+}
+html[data-dir="peeky"] .el-fold-bar {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 0;
+  padding: 0 2px;
+  text-align: left;
+}
+html[data-dir="peeky"] .el-fold-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--el-disc-ok);
+}
+html[data-dir="peeky"] .el-fold.is-fails .el-fold-icon {
+  color: var(--el-disc-no);
+}
+html[data-dir="peeky"] .el-fold.is-offer .el-fold-icon {
+  color: var(--el-disc-offer);
+}
+html[data-dir="peeky"] .el-fold-icon .qt-glyph-stroke {
+  stroke: var(--el-disc-mark);
+}
+html[data-dir="peeky"] .el-fold-icon .qt-glyph-fill {
+  fill: var(--el-disc-mark);
+}
+html[data-dir="peeky"] .el-fold-title {
+  flex: none;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-fold-bar .el-count {
+  flex: none;
+  margin-left: -4px;
+}
+html[data-dir="peeky"] .el-fold-chev {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--el-ink-4);
+  transition: transform 200ms var(--el-ease), color 120ms ease;
+}
+html[data-dir="peeky"] .el-fold-bar:hover .el-fold-chev {
+  color: var(--el-ink-2);
+}
+html[data-dir="peeky"] .el-fold.is-open .el-fold-chev {
+  transform: rotate(180deg);
+}
+html[data-dir="peeky"] .el-fold-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: -4px -10px 0 18px;
+  padding-bottom: 14px;
+}
+html[data-dir="peeky"] .el-fitem {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+html[data-dir="peeky"] .el-fitem:hover {
+  background: var(--el-hover);
+}
+html[data-dir="peeky"] .el-fitem-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-fitem-body {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--el-ink-3);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+html[data-dir="peeky"] .el-fitem-src {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-fitem-src .el-frow-icon {
+  width: 12px;
+  height: 12px;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-fold-bar .el-count {
+    margin-right: auto;
+  }
+  html[data-dir="peeky"] .el-fold-body {
+    margin-left: -10px;
+  }
+}
+html[data-dir="peeky"] .el-rivals-top {
+  padding-bottom: 22px;
+}
+html[data-dir="peeky"] .el-rivals-top .el-meter {
+  margin-top: 16px;
+}
+
+/* Make next: a grey rounded rectangle behind the row on hover, as in the Figma command list;
+   the row bleeds 10px past the column so the picture still lines up with the titles above. */
+html[data-dir="peeky"] .el-make {
+  gap: 2px;
+  margin: 0 -10px;
+}
+html[data-dir="peeky"] .el-make-row {
+  border-radius: 16px;
+  padding: 10px;
+  transition: background-color 120ms ease;
+}
+html[data-dir="peeky"] .el-make-row:hover {
+  background: var(--el-hover);
+}
+html[data-dir="peeky"] .el-make-row:hover .el-make-title {
+  text-decoration: none;
+}
+html[data-dir="peeky"] .el-make-row:hover .el-make-thumb img {
+  transform: none;
+}
+
+/* Make next: the format as a pill over the title, the ad's words under it */
+html[data-dir="peeky"] .el-make-text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+}
+html[data-dir="peeky"] .el-format {
+  display: inline-flex;
+  height: 24px;
+  max-width: 100%;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  padding: 0 10px 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 24px;
+  white-space: nowrap;
+}
+html[data-dir="peeky"] .el-format.is-static {
+  background: var(--el-o50);
+  color: var(--el-o950);
+}
+html[data-dir="peeky"] .el-format.is-both {
+  gap: 3px;
+  background: var(--el-w-violet);
+  color: var(--el-violet-ink);
+}
+html[data-dir="peeky"] .el-format.is-video {
+  background: var(--el-w-blue);
+  color: var(--el-blue-ink);
+}
+html[data-dir="peeky"] .el-make-row:hover .el-format.is-static {
+  background: var(--el-o100);
+}
+html[data-dir="peeky"] .el-make-title {
+  font-size: 15px;
+  line-height: 21px;
+}
+html[data-dir="peeky"] .el-make-desc {
+  margin-top: 3px;
+}
+
+/* Make next: the format pill closes the text, as a tag under the ad's words */
+html[data-dir="peeky"] .el-format {
+  height: 22px;
+  margin: 8px 0 0;
+  padding: 0 9px 0 7px;
+  line-height: 22px;
+}
+html[data-dir="peeky"] .el-btn,
+html[data-dir="peeky"] .el-switch {
+  background: var(--el-fill);
+  box-shadow: none;
+  transition: background-color 120ms ease;
+}
+html[data-dir="peeky"] .el-btn:hover,
+html[data-dir="peeky"] .el-switch:hover,
+html[data-dir="peeky"] .el-switch[aria-expanded="true"] {
+  background: var(--el-fill-2);
+  box-shadow: none;
+}
+
+/* Folds, closed: the title with its count, one grey line on how many and where from, the
+   rivals' favicons on the right */
+html[data-dir="peeky"] .el-fold-bar {
+  min-height: 68px;
+  gap: 12px;
+  padding: 12px 2px;
+}
+html[data-dir="peeky"] .el-fold-icon {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+html[data-dir="peeky"] .el-fold-text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+html[data-dir="peeky"] .el-fold-title {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+html[data-dir="peeky"] .el-fold-title .el-count {
+  margin: 0;
+}
+html[data-dir="peeky"] .el-fold-line {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--el-ink-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-dir="peeky"] .el-fold-faces {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+html[data-dir="peeky"] .el-fold-body {
+  margin-top: -6px;
+  margin-left: 20px;
+}
+
+/* Section rhythm: the name and the numbers sit together; every other section is 56px apart,
+   and every heading is 14px from what it heads (the hover rows bleed past by their padding). */
+html[data-dir="peeky"] .el-page {
+  gap: 56px;
+}
+html[data-dir="peeky"] .el-sec,
+html[data-dir="peeky"] .el-finds {
+  gap: 14px;
+}
+html[data-dir="peeky"] .el-make {
+  margin: -10px -10px -10px;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-page {
+    gap: 48px;
+  }
+  html[data-dir="peeky"] .el-fold-faces {
+    display: none;
+  }
+  html[data-dir="peeky"] .el-fold-body {
+    margin-left: -10px;
+  }
+}
+
+/* No horizontal separators: the phone top bar, the competitor list head and the folds lose
+   their hairlines. Folds are told apart by space and a grey rounded rectangle on hover. */
+html[data-dir="peeky"] .el-top {
+  border-bottom: 0;
+}
+html[data-dir="peeky"] .el-folds {
+  gap: 4px;
+  margin: 0 -10px;
+  border-top: 0;
+}
+html[data-dir="peeky"] .el-fold {
+  border-bottom: 0;
+}
+html[data-dir="peeky"] .el-fold-bar {
+  border-radius: 16px;
+  padding: 12px 10px;
+  transition: background-color 120ms ease;
+}
+html[data-dir="peeky"] .el-fold-bar:hover {
+  background: var(--el-hover);
+}
+html[data-dir="peeky"] .el-fold-body {
+  margin: 0 0 0 30px;
+  padding-bottom: 8px;
+}
+html[data-dir="peeky"] .el-finds {
+  gap: 4px;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-fold-body {
+    margin-left: 0;
+  }
+}
+
+/* Make next: the format pill to the right of the title */
+html[data-dir="peeky"] .el-make-head {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+html[data-dir="peeky"] .el-make-head .el-make-title {
+  min-width: 0;
+}
+html[data-dir="peeky"] .el-make-head .el-format {
+  flex: none;
+  margin: 0;
+}
+html[data-dir="peeky"] .el-make-desc {
+  margin-top: 4px;
+}
+
+/* Filled icons: grey in the sidebar, black on the current page, as in Current */
+html[data-dir="peeky"] .el-nav-icon {
+  color: var(--el-ink-4);
+  transition: color 120ms ease;
+}
+html[data-dir="peeky"] .el-nav-item:hover .el-nav-icon {
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-nav-item.is-current .el-nav-icon {
+  color: var(--el-ink);
+}
+
+/* ═══════════ Brand, Formats and Concepts in the overview's style ═══════════
+   The same head, grey number cards, a grey summary line under each section title, the slim
+   bar, rows on the page with a grey hover, pills and grey tags. */
+html[data-dir="peeky"] {
+  --el-tier-S: var(--el-emerald);
+  --el-tier-A: var(--el-sw-violet);
+  --el-tier-B: var(--el-sw-blue);
+  --el-tier-C: var(--el-amber);
+  --el-tier-D: oklch(70.4% 0.191 22.216);
+  --el-ok-bg: oklch(97.9% 0.021 166.113);
+  --el-ok-ink: oklch(43.2% 0.095 166.913);
+}
+html[data-dir="peeky"] .el-note {
+  margin-top: -32px;
+  border-radius: 14px;
+  background: var(--el-o50);
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--el-o950);
+}
+html[data-dir="peeky"] .el-meter-seg.is-set {
+  background: var(--el-emerald);
+}
+html[data-dir="peeky"] .el-meter-seg.is-missing {
+  background: var(--el-fill-2);
+}
+html[data-dir="peeky"] .el-meter-seg.is-tier-S,
+html[data-dir="peeky"] .el-legend-dot.is-tier-S {
+  background: var(--el-tier-S);
+}
+html[data-dir="peeky"] .el-meter-seg.is-tier-A,
+html[data-dir="peeky"] .el-legend-dot.is-tier-A {
+  background: var(--el-tier-A);
+}
+html[data-dir="peeky"] .el-meter-seg.is-tier-B,
+html[data-dir="peeky"] .el-legend-dot.is-tier-B {
+  background: var(--el-tier-B);
+}
+html[data-dir="peeky"] .el-meter-seg.is-tier-C,
+html[data-dir="peeky"] .el-legend-dot.is-tier-C {
+  background: var(--el-tier-C);
+}
+html[data-dir="peeky"] .el-meter-seg.is-tier-D,
+html[data-dir="peeky"] .el-legend-dot.is-tier-D {
+  background: var(--el-tier-D);
+}
+html[data-dir="peeky"] button.el-meter-seg {
+  cursor: pointer;
+}
+html[data-dir="peeky"] .el-pop-check {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+html[data-dir="peeky"] .el-meter-seg.is-dim {
+  opacity: 0.38;
+}
+
+/* Concepts: a round check before each row */
+html[data-dir="peeky"] .el-concept {
+  position: relative;
+}
+html[data-dir="peeky"] .el-concept .el-make-row {
+  padding-left: 44px;
+}
+html[data-dir="peeky"] .el-concept.is-made .el-make-title {
+  color: var(--el-ink-3);
+}
+
+/* Empty and filtered-out states */
+html[data-dir="peeky"] .el-empty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border-radius: 18px;
+  background: var(--el-fill);
+  padding: 32px 24px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--el-ink-3);
+}
+
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-note {
+    margin-top: -28px;
+  }
+}
+html[data-dir="peeky"] .el-note {
+  margin-top: -16px;
+  margin-bottom: -24px;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-note {
+    margin-top: -14px;
+    margin-bottom: -20px;
+  }
+}
+
+/* ═══════════ Shared parts on the inner pages ═══════════
+   The competitor pages, the concept and format pages and the detail panel are the live design.
+   Their shared type classes take the overview's voice: Inter at the
+   overview's sizes and weights, no rule after a section title, tabs as a grey segmented pill,
+   and the detail panel as a rounded white sheet with a grey Close pill. */
+html[data-dir="peeky"] .el-app .t-h2 {
+  gap: 8px;
+  font-family: var(--el-sans);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: -0.01em;
+}
+html[data-dir="peeky"] .el-app .t-h2::after {
+  display: none;
+}
+html[data-dir="peeky"] .el-app .t-h2 img {
+  opacity: 0.4;
+}
+html[data-dir="peeky"] .el-app .t-h2 + * {
+  margin-top: 14px;
+}
+html[data-dir="peeky"] .el-app .t-body {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--el-ink-2);
+}
+html[data-dir="peeky"] .el-app .t-stat {
+  font-size: 26px;
+  font-weight: 450;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+}
+html[data-dir="peeky"] .el-app [role="tablist"]:has(> .tab-link) {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--el-fill);
+  padding: 3px;
+}
+
+/* The detail panel */
+html[data-dir="peeky"] dialog[data-testid="detail-sheet"] {
+  top: 10px;
+  right: 10px;
+  bottom: 10px;
+  height: auto;
+  max-height: calc(100dvh - 20px);
+  border-radius: 20px;
+  background: var(--el-menu);
+  font-family: var(--el-sans);
+  box-shadow: var(--el-pop-shadow);
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] dialog[data-testid="detail-sheet"] {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    max-height: 88dvh;
+    border-radius: 20px 20px 0 0;
+  }
+}
+
+/* Live pages sit in the same narrow column as the overview, centred in the window */
+
+/* ═══════════ Formats: the tier said once ═══════════
+   Group headings in words at the size of a row title; the top tier sits in a cream block so it
+   reads as the one to shoot first, without a letter or a pill on every row. */
+html[data-dir="peeky"] .el-formats .el-sec-head {
+  align-items: center;
+}
+
+/* Concepts: the tick sits at the right end of its row */
+html[data-dir="peeky"] .el-concept .el-make-row {
+  padding-right: 48px;
+  padding-left: 10px;
+}
+
+/* ═══════════ Findings, open ═══════════
+   An open fold becomes one grey rounded panel: the bar, then its findings, each with the rival's
+   favicon in the icon column and its title under the fold's title. The summary line and the
+   favicons step aside while it is open; a finding turns white on hover. */
+html[data-dir="peeky"] .el-fold {
+  border-radius: 20px;
+  transition: background-color 160ms ease;
+}
+html[data-dir="peeky"] .el-fold.is-open {
+  background: var(--el-hover);
+}
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar:hover {
+  background: transparent;
+}
+html[data-dir="peeky"] .el-fold.is-open .el-fold-faces,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-line {
+  display: none;
+}
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar {
+  min-height: 56px;
+}
+html[data-dir="peeky"] .el-fold-body,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-body {
+  gap: 2px;
+  margin: -4px 0 0;
+  padding: 0 0 8px;
+}
+html[data-dir="peeky"] .el-fitem {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  border-radius: 14px;
+  padding: 12px 10px;
+}
+html[data-dir="peeky"] .el-fitem:hover {
+  background: var(--el-box);
+}
+html[data-dir="peeky"] .el-fitem-lead {
+  display: flex;
+  height: 21px;
+  align-items: center;
+}
+html[data-dir="peeky"] .el-fitem-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+html[data-dir="peeky"] .el-fitem-title {
+  font-size: 15px;
+  line-height: 21px;
+}
+html[data-dir="peeky"] .el-fitem-body {
+  margin-top: 3px;
+  -webkit-line-clamp: 3;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-fold-body,
+  html[data-dir="peeky"] .el-fold.is-open .el-fold-body {
+    margin-left: 0;
+  }
+}
+
+/* ═══════════ Detail pages (concept, format, competitor), restyled ═══════════
+   The breadcrumb as a grey pill, the title alone (no framed thumbnail), the meta line under it as
+   a cream pill, the lede narrower, the example picture in a grey panel, key-value tables as grey
+   rows, examples and the live-ads count as grey cards. */
+html[data-dir="peeky"] .el-main [data-testid="ads-in-mix"] {
+  border-radius: 16px;
+  background: var(--el-fill);
+  padding: 18px 20px;
+}
+
+/* Competitors without column labels: the count says "380 ads" itself */
+html[data-dir="peeky"] .el-rivals-card .el-list {
+  margin-top: 0;
+}
+html[data-dir="peeky"] .el-list-row {
+  grid-template-columns: minmax(0, 1fr) 84px 52px 80px;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-list-row {
+    grid-template-columns: minmax(0, 1fr) 76px 72px;
+  }
+}
+
+/* Folds: everything in the bar sits on the title's line, closed or open. The icon, the favicons
+   and the arrow align to the 22px title line; the grey summary line hangs under the title. */
+html[data-dir="peeky"] .el-fold-bar,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar {
+  min-height: 0;
+  align-items: flex-start;
+  padding: 12px 10px;
+}
+html[data-dir="peeky"] .el-fold-icon {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+html[data-dir="peeky"] .el-fold-faces {
+  align-self: flex-start;
+  height: 22px;
+}
+html[data-dir="peeky"] .el-fold-chev {
+  align-self: flex-start;
+  margin-top: 3px;
+}
+html[data-dir="peeky"] .el-fold.is-open .el-fold-body {
+  margin-top: 0;
+}
+
+/* ═══════════ Brand: editable rules ═══════════
+   A cream note on why the lines matter, then each rule: its name, one grey line on what it is and
+   why it matters, and its text in a grey box that edits in place. 32px between rules. */
+html[data-dir="peeky"] .el-why {
+  margin-top: -24px;
+  border-radius: 18px;
+  background: var(--el-o50);
+  padding: 18px 20px 20px;
+}
+html[data-dir="peeky"] .el-why-title {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--el-o950);
+}
+html[data-dir="peeky"] .el-why-text {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 22px;
+  color: color-mix(in oklch, var(--el-o950) 78%, transparent);
+  text-wrap: pretty;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-why {
+    margin-top: -20px;
+  }
+}
+/* The why note: 24px under the title */
+html[data-dir="peeky"] .el-why {
+  margin-top: -8px;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-why {
+    margin-top: -6px;
+  }
+}
+
+/* ═══════════ What to do as one sentence ═══════════
+   Large type, the brand, then the instructions as inline grey pills,
+   each led by its icon; the pills rise in one after another, the offer dial turns slowly. */
+html[data-dir="peeky"] .el-todo-say {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-margin-top: 24px;
+}
+html[data-dir="peeky"] .el-say {
+  font-size: 26px;
+  font-weight: 450;
+  line-height: 46px;
+  letter-spacing: -0.022em;
+  color: var(--el-ink);
+  text-wrap: pretty;
+}
+html[data-dir="peeky"] .el-say.is-plain {
+  font-size: 22px;
+  line-height: 34px;
+  color: var(--el-ink-1);
+}
+html[data-dir="peeky"] .el-act {
+  display: inline;
+  margin: 0 1px;
+  border-radius: 14px;
+  background: var(--el-fill);
+  padding: 2px 12px 3px 10px;
+  font: inherit;
+  color: var(--el-ink);
+  text-align: left;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+  animation: el-act-in 520ms var(--el-ease) both;
+  animation-delay: calc(var(--i, 0) * 120ms + 80ms);
+}
+html[data-dir="peeky"] .el-act:hover {
+  background: var(--el-fill-2);
+}
+html[data-dir="peeky"] .el-act-icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin: 0 8px 0 2px;
+  vertical-align: -4px;
+}
+html[data-dir="peeky"] .el-act-icon.is-lead {
+  color: var(--el-disc-ok);
+}
+html[data-dir="peeky"] .el-act-icon.is-fix {
+  color: oklch(79.5% 0.184 86.047);
+}
+html[data-dir="peeky"] .el-act-icon.is-offer {
+  color: var(--el-ink-3);
+  animation: el-act-spin 2.4s steps(8) infinite;
+}
+@keyframes el-act-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes el-act-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-dir="peeky"] .el-act,
+  html[data-dir="peeky"] .el-act-icon.is-offer {
+    animation: none;
+  }
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-say {
+    font-size: 21px;
+    line-height: 37px;
+  }
+  html[data-dir="peeky"] .el-act-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 6px;
+    vertical-align: -3px;
+  }
+}
+html[data-dir="peeky"] .el-act:focus-visible {
+  outline: 2px solid var(--el-black);
+  outline-offset: 2px;
+}
+
+/* ═══════════ What to do as the page heading ═══════════
+   The brand's favicon and name open it; each instruction's two- or three-word head sits in a
+   light tint of its kind with its filled icon, the rest in plain type. */
+html[data-dir="peeky"] .el-todo-say {
+  gap: 14px;
+}
+html[data-dir="peeky"] h1.el-say {
+  font-size: 30px;
+  font-weight: 450;
+  line-height: 50px;
+  letter-spacing: -0.024em;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-say-brand {
+  white-space: nowrap;
+}
+html[data-dir="peeky"] .el-say-brand .el-fav {
+  display: inline-flex;
+  margin-right: 10px;
+  vertical-align: -4px;
+}
+html[data-dir="peeky"] .el-act {
+  padding: 3px 14px 4px 10px;
+  margin: 0 2px;
+  border-radius: 16px;
+}
+html[data-dir="peeky"] .el-act.is-lead {
+  background: var(--el-w-green);
+}
+html[data-dir="peeky"] .el-act.is-lead:hover {
+  background: var(--el-w-green-2);
+}
+html[data-dir="peeky"] .el-act.is-offer {
+  background: var(--el-w-blue);
+}
+html[data-dir="peeky"] .el-act.is-offer:hover {
+  background: var(--el-w-blue-2);
+}
+html[data-dir="peeky"] .el-act.is-fix {
+  background: var(--el-w-amber);
+}
+html[data-dir="peeky"] .el-act.is-fix:hover {
+  background: var(--el-w-amber-2);
+}
+html[data-dir="peeky"] .el-act-icon {
+  width: 24px;
+  height: 24px;
+  margin: 0 8px 0 0;
+  vertical-align: -4px;
+}
+html[data-dir="peeky"] .el-act-icon.is-lead {
+  color: var(--el-disc-ok);
+}
+html[data-dir="peeky"] .el-act-icon.is-lead .qt-glyph-stroke {
+  stroke: var(--el-disc-mark);
+}
+html[data-dir="peeky"] .el-act-icon.is-offer {
+  color: oklch(68.5% 0.169 237.323);
+  animation: none;
+}
+html[data-dir="peeky"] .el-act-icon.is-fix {
+  color: oklch(76.9% 0.188 70.08);
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] h1.el-say {
+    font-size: 23px;
+    line-height: 40px;
+  }
+  html[data-dir="peeky"] .el-act-icon {
+    width: 19px;
+    height: 19px;
+    margin-right: 6px;
+    vertical-align: -3px;
+  }
+  html[data-dir="peeky"] .el-say-brand .el-fav {
+    width: 24px !important;
+    height: 24px !important;
+    margin-right: 8px;
+  }
+}
+
+/* Folds: the summary line sits on the title's line, so a closed fold is one row; an open fold's
+   findings keep 10px of grey on either side. */
+html[data-dir="peeky"] .el-fold-text {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 12px;
+}
+html[data-dir="peeky"] .el-fold-title {
+  flex: none;
+}
+html[data-dir="peeky"] .el-fold-line {
+  min-width: 0;
+  flex: 1;
+}
+html[data-dir="peeky"] .el-fold-bar,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar {
+  padding-top: 13px;
+  padding-bottom: 13px;
+}
+html[data-dir="peeky"] .el-fold.is-open .el-fold-line {
+  display: block;
+  visibility: hidden;
+}
+html[data-dir="peeky"] .el-fold-body,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-body {
+  padding: 0 10px 10px;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-fold-line {
+    display: none;
+  }
+}
+/* The fold panel bleeds 20px past the column, so the bar's icon and every finding's favicon sit on
+   one line 20px in, and findings keep 10px of grey around their white hover. */
+html[data-dir="peeky"] .el-folds {
+  margin-right: -20px;
+  margin-left: -20px;
+}
+html[data-dir="peeky"] .el-fold-bar,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar {
+  padding-right: 20px;
+  padding-left: 20px;
+}
+html[data-dir="peeky"] .el-fitem {
+  padding-right: 10px;
+  padding-left: 10px;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-folds {
+    margin-right: -12px;
+    margin-left: -12px;
+  }
+  html[data-dir="peeky"] .el-fold-bar,
+  html[data-dir="peeky"] .el-fold.is-open .el-fold-bar {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+  html[data-dir="peeky"] .el-fold-body,
+  html[data-dir="peeky"] .el-fold.is-open .el-fold-body {
+    padding: 0 6px 6px;
+  }
+  html[data-dir="peeky"] .el-fitem {
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+}
+
+/* The heading sentence, smaller, with everything sized in em so the favicon, the pills and their
+   icons sit on the text's own line: no margins around a pill, just the word spaces. */
+html[data-dir="peeky"] h1.el-say {
+  font-size: 21px;
+  font-weight: 450;
+  line-height: 36px;
+  letter-spacing: -0.014em;
+}
+html[data-dir="peeky"] .el-say-brand .el-fav {
+  width: 1.1em !important;
+  height: 1.1em !important;
+  margin-right: 0.35em;
+  vertical-align: -0.2em;
+}
+html[data-dir="peeky"] .el-say-brand .el-fav img {
+  width: 100% !important;
+  height: 100% !important;
+}
+html[data-dir="peeky"] .el-act {
+  margin: 0;
+  border-radius: 0.5em;
+  padding: 0.12em 0.45em 0.16em 0.36em;
+}
+html[data-dir="peeky"] .el-act-icon {
+  width: 0.86em;
+  height: 0.86em;
+  margin: 0 0.3em 0 0;
+  vertical-align: -0.12em;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] h1.el-say {
+    font-size: 18px;
+    line-height: 32px;
+  }
+  html[data-dir="peeky"] .el-say-brand .el-fav {
+    width: 1.1em !important;
+    height: 1.1em !important;
+    margin-right: 0.35em;
+  }
+  html[data-dir="peeky"] .el-act-icon {
+    width: 0.86em;
+    height: 0.86em;
+    margin-right: 0.3em;
+    vertical-align: -0.12em;
+  }
+}
+html[data-dir="peeky"] h1.el-say {
+  text-wrap: balance;
+}
+html[data-dir="peeky"] .el-say-brand .el-fav {
+  position: relative;
+  top: -0.22em;
+}
+/* A highlight is two or three words: it never breaks across lines */
+html[data-dir="peeky"] .el-act {
+  white-space: nowrap;
+}
+
+/* The heading, polished: a little larger with more air between lines; two chips, each a whole
+   short finding, tinted by its tone and led by the same filled disc as the findings below. */
+html[data-dir="peeky"] h1.el-say {
+  max-width: 80%;
+  font-size: 20px;
+  line-height: 35px;
+  letter-spacing: -0.018em;
+}
+html[data-dir="peeky"] .el-act {
+  border-radius: 0.55em;
+  padding: 0.14em 0.5em 0.18em 0.38em;
+}
+html[data-dir="peeky"] .el-act.is-works {
+  background: var(--el-w-green);
+}
+html[data-dir="peeky"] .el-act.is-works:hover {
+  background: var(--el-w-green-2);
+}
+html[data-dir="peeky"] .el-act.is-fails {
+  background: var(--el-w-red);
+}
+html[data-dir="peeky"] .el-act.is-fails:hover {
+  background: var(--el-w-red-2);
+}
+html[data-dir="peeky"] .el-act-icon {
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.32em;
+  vertical-align: -0.13em;
+}
+html[data-dir="peeky"] .el-act-icon.is-works {
+  color: var(--el-disc-ok);
+}
+html[data-dir="peeky"] .el-act-icon.is-fails {
+  color: var(--el-disc-no);
+}
+html[data-dir="peeky"] .el-act-icon .qt-glyph-stroke {
+  stroke: var(--el-disc-mark);
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] h1.el-say {
+    font-size: 20px;
+    line-height: 36px;
+  }
+  html[data-dir="peeky"] .el-act {
+    white-space: normal;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
+html[data-dir="peeky"] h1.el-say {
+  text-wrap: pretty;
+}
+/* On a phone a chip stays whole and moves to the next line; only one longer than the line itself breaks inside */
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-act {
+    display: inline-block;
+    max-width: 100%;
+    line-height: 1.25;
+    white-space: normal;
+  }
+}
+
+/* Heading chips by kind: green tick to lead with, amber dot for an offer, red "!" to fix */
+html[data-dir="peeky"] .el-act.is-lead {
+  background: var(--el-w-green);
+}
+html[data-dir="peeky"] .el-act.is-offer {
+  background: var(--el-w-amber);
+}
+html[data-dir="peeky"] .el-act.is-offer:hover {
+  background: var(--el-w-amber-2);
+}
+html[data-dir="peeky"] .el-act.is-fix {
+  background: var(--el-w-red);
+}
+html[data-dir="peeky"] .el-act.is-fix:hover {
+  background: var(--el-w-red-2);
+}
+html[data-dir="peeky"] .el-act-icon.is-lead {
+  color: var(--el-disc-ok);
+}
+html[data-dir="peeky"] .el-act-icon.is-offer {
+  color: var(--el-disc-offer-say);
+}
+html[data-dir="peeky"] .el-act-icon.is-offer .qt-glyph-fill {
+  fill: var(--el-disc-mark);
+}
+html[data-dir="peeky"] .el-act-icon.is-fix {
+  color: var(--el-disc-no);
+}
+
+/* Folds: the summary lines start on one line across every fold */
+html[data-dir="peeky"] .el-fold-title {
+  width: 214px;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-fold-title {
+    width: auto;
+  }
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] h1.el-say {
+    max-width: none;
+    font-size: 18px;
+    line-height: 33px;
+  }
+}
+
+/* ═══════════ Sections in hairline boxes ═══════════
+   A section's content sits in a white box ringed by a 0.5px
+   very light grey shadow that stands in for its border, with a tiny contact shadow under it. The
+   box sits on the column's edges; its rows keep their grey hover inside it. Buttons, pills and
+   tags keep their grey fills. Number cards and the detail pages' cards take the same box. */
+html[data-dir="peeky"] {
+  --el-ring-c: rgb(var(--el-hair) / 0.09);
+  --el-box-shadow: 0 0 0 0.5px var(--el-ring-c), 0 1px 2px 0 rgb(var(--el-shade) / 0.05), 0 2px 6px -3px rgb(var(--el-shade) / 0.06);
+  --el-box-shadow-hover: 0 0 0 0.5px rgb(var(--el-hair) / 0.13), 0 1px 2px 0 rgb(var(--el-shade) / 0.06), 0 4px 12px -4px rgb(var(--el-shade) / 0.1);
+  --el-card-shadow: var(--el-box-shadow);
+}
+html[data-dir="peeky"] .el-box {
+  border-radius: 18px;
+  background: var(--el-box);
+  box-shadow: var(--el-box-shadow);
+}
+
+/* Competitors: the line, the meter, the rows and Show all, in one box */
+html[data-dir="peeky"] .el-rivals-card.el-box {
+  margin: 0;
+  border-radius: 18px;
+  background: var(--el-box);
+  padding: 18px 20px 12px;
+  box-shadow: var(--el-box-shadow);
+}
+html[data-dir="peeky"] .el-rivals-card.el-box .el-list {
+  margin-right: -8px;
+  margin-left: -8px;
+}
+
+/* Findings: three accordions, each its own box on the column's edges, 8px apart */
+html[data-dir="peeky"] .el-folds {
+  gap: 8px;
+  margin: 0;
+}
+html[data-dir="peeky"] .el-fold,
+html[data-dir="peeky"] .el-fold.is-open {
+  border-radius: 18px;
+  background: var(--el-box);
+  box-shadow: var(--el-box-shadow);
+  transition: box-shadow 160ms ease;
+}
+html[data-dir="peeky"] .el-fold:has(> .el-fold-bar:hover) {
+  box-shadow: var(--el-box-shadow-hover);
+}
+html[data-dir="peeky"] .el-fold-bar,
+html[data-dir="peeky"] .el-fold-bar:hover,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar:hover {
+  border-radius: 18px;
+  background: transparent;
+  padding-right: 20px;
+  padding-left: 20px;
+}
+html[data-dir="peeky"] .el-fold-body,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-body {
+  padding: 0 10px 10px;
+}
+html[data-dir="peeky"] .el-fitem:hover {
+  background: var(--el-hover);
+}
+
+/* Make next and the scripts: the rows in one box */
+html[data-dir="peeky"] .el-make.el-box {
+  gap: 2px;
+  margin: 0;
+  padding: 6px;
+}
+html[data-dir="peeky"] .el-make.el-box .el-make-row {
+  border-radius: 12px;
+}
+
+/* Number cards, notes and empty states */
+html[data-dir="peeky"] .el-empty-box {
+  background: var(--el-box);
+  box-shadow: var(--el-box-shadow);
+  transition: box-shadow 160ms ease;
+}
+html[data-dir="peeky"] .el-why,
+html[data-dir="peeky"] .el-note {
+  box-shadow: 0 0 0 0.5px oklch(83.7% 0.128 66.29 / 0.35), 0 1px 2px 0 rgba(120, 80, 20, 0.05);
+}
+
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-rivals-card.el-box {
+    padding: 16px 14px 10px;
+  }
+  html[data-dir="peeky"] .el-rivals-card.el-box .el-list {
+    margin-right: -6px;
+    margin-left: -6px;
+  }
+}
+/* Every section title sits 14px above its box */
+html[data-dir="peeky"] .el-sec.el-finds {
+  gap: 14px;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-folds {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  html[data-dir="peeky"] .el-fold-bar,
+  html[data-dir="peeky"] .el-fold-bar:hover,
+  html[data-dir="peeky"] .el-fold.is-open .el-fold-bar,
+  html[data-dir="peeky"] .el-fold.is-open .el-fold-bar:hover {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+  html[data-dir="peeky"] .el-fold-body,
+  html[data-dir="peeky"] .el-fold.is-open .el-fold-body {
+    padding: 0 6px 6px;
+  }
+}
+/* With the summary line gone, the meter opens the competitors box */
+html[data-dir="peeky"] .el-rivals-card.el-box {
+  padding-top: 20px;
+}
+
+/* ═══════════ Independent boxes, a peek under a fade ═══════════ */
+
+/* A list that shows a few: the next item peeks out of focus, fading to white from its top to its
+   bottom (a mask on the row itself, so there is no overlay edge), and "Show all" tucks up over
+   its faded half. Open, the button sits under the list. */
+html[data-dir="peeky"] .el-peekable {
+  position: relative;
+}
+html[data-dir="peeky"] .el-peek {
+  pointer-events: none;
+  user-select: none;
+  filter: blur(1.2px);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.18) 45%, transparent 80%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.18) 45%, transparent 80%);
+}
+html[data-dir="peeky"] .el-peek-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+html[data-dir="peeky"] .el-peekable.is-collapsed .el-peek-foot {
+  margin-top: -16px;
+}
+html[data-dir="peeky"] .el-rivals-card .el-list {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html[data-dir="peeky"] .el-rivals-card.el-box .el-rivals-top .el-meter {
+  margin-top: 0;
+}
+
+/* Make next and the scripts: each concept is its own box */
+html[data-dir="peeky"] .el-make-cards {
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+html[data-dir="peeky"] .el-make-cards .el-make-row,
+html[data-dir="peeky"] .el-make-cards .el-make-row:hover {
+  border-radius: 18px;
+  background: var(--el-box);
+  padding: 10px;
+  box-shadow: var(--el-box-shadow);
+  transition: box-shadow 160ms ease;
+}
+html[data-dir="peeky"] .el-make-cards .el-make-row:hover {
+  box-shadow: var(--el-box-shadow-hover);
+}
+html[data-dir="peeky"] .el-make-cards .el-make-thumb {
+  border-radius: 10px;
+}
+
+/* Findings, open: the fold stays one box; each finding is two lines under the title, the
+   favicon in the icon column, the source on the right, the reason in one grey line. Rows get
+   the grey hover rectangle; no lines between them. */
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar {
+  min-height: 0;
+}
+html[data-dir="peeky"] .el-fold-body,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-body {
+  gap: 2px;
+  margin: -6px 0 0;
+  padding: 0 8px 8px;
+}
+html[data-dir="peeky"] .el-fold-body .el-fitem {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 12px;
+  border-radius: 12px;
+  padding: 9px 12px 10px;
+  text-align: left;
+  transition: background-color 120ms ease;
+}
+html[data-dir="peeky"] .el-fold-body .el-fitem:hover {
+  background: var(--el-hover);
+}
+html[data-dir="peeky"] .el-fold-body .el-fitem-lead {
+  display: flex;
+  height: 20px;
+  align-items: center;
+}
+html[data-dir="peeky"] .el-fold-body .el-fitem-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+}
+html[data-dir="peeky"] .el-fitem-head {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 12px;
+}
+html[data-dir="peeky"] .el-fold-body .el-fitem-title {
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-fold-body .el-fitem-src {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--el-ink-4);
+}
+html[data-dir="peeky"] .el-fold-body .el-fitem-src .el-frow-icon {
+  width: 12px;
+  height: 12px;
+}
+html[data-dir="peeky"] .el-fitem-more {
+  margin-right: 3px;
+  font-variant-numeric: tabular-nums;
+}
+html[data-dir="peeky"] .el-fold-body .el-fitem-body {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  -webkit-line-clamp: unset;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--el-ink-3);
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-fold-body,
+  html[data-dir="peeky"] .el-fold.is-open .el-fold-body {
+    padding: 0 4px 4px;
+  }
+  html[data-dir="peeky"] .el-fold-body .el-fitem {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+  html[data-dir="peeky"] .el-fold-body .el-fitem-src {
+    display: none;
+  }
+}
+/* The preview lines start on one line across the folds, with room for the top finding */
+html[data-dir="peeky"] .el-fold-title {
+  width: 172px;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-fold-title {
+    width: auto;
+  }
+}
+/* Concepts: the box keeps room on the right for the made tick */
+html[data-dir="peeky"] .el-make-cards .el-concept .el-make-row,
+html[data-dir="peeky"] .el-make-cards .el-concept .el-make-row:hover {
+  padding-right: 50px;
+}
+/* On a phone the box is narrower: the meter already shows the leader, so "Leads" steps aside
+   and the names keep their room */
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-rivals-card .el-list-who .el-pill {
+    display: none;
+  }
+}
+
+/* Competitors: three numbers open the box, label over value as on the number cards */
+html[data-dir="peeky"] .el-rivals-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 18px;
+}
+html[data-dir="peeky"] .el-rstat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+html[data-dir="peeky"] .el-rstat dt {
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-rstat dd {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  font-size: 26px;
+  font-weight: 450;
+  line-height: 32px;
+  letter-spacing: -0.022em;
+  font-variant-numeric: tabular-nums;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-rstat dd .el-unit {
+  font-size: 13px;
+  font-weight: 460;
+  letter-spacing: 0;
+  color: var(--el-ink-4);
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-rivals-stats {
+    gap: 10px;
+  }
+  html[data-dir="peeky"] .el-rstat dd {
+    font-size: 22px;
+    line-height: 28px;
+  }
+  html[data-dir="peeky"] .el-rstat dd .el-unit {
+    display: none;
+  }
+}
+/* Findings, open: more air between the findings, and between a point and its reason */
+html[data-dir="peeky"] .el-fold-body,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-body {
+  gap: 6px;
+  margin-top: -2px;
+}
+html[data-dir="peeky"] .el-fold-body .el-fitem {
+  padding-top: 12px;
+  padding-bottom: 13px;
+}
+html[data-dir="peeky"] .el-fold-body .el-fitem-main {
+  gap: 3px;
+}
+
+/* ═══════════ 24px inside every card on the overview ═══════════
+   Competitors, the finding folds and the concept cards all keep their content 24px from the
+   edge, on every side. Rows that light up grey on hover reach 12px past their text, so the text
+   still sits on the 24px line. A phone keeps 16px. */
+html[data-dir="peeky"] .el-rivals-card.el-box {
+  padding: 24px;
+}
+html[data-dir="peeky"] .el-fold-bar,
+html[data-dir="peeky"] .el-fold-bar:hover,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar:hover {
+  padding: 24px;
+}
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar {
+  padding-bottom: 14px;
+}
+html[data-dir="peeky"] .el-fold-body,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-body {
+  margin-top: 0;
+  padding: 0 12px 11px;
+}
+html[data-dir="peeky"] .el-fold-body .el-fitem {
+  padding-right: 12px;
+  padding-left: 12px;
+}
+html[data-dir="peeky"] .el-make-cards .el-make-row,
+html[data-dir="peeky"] .el-make-cards .el-make-row:hover {
+  padding: 24px;
+}
+html[data-dir="peeky"] .el-make-cards .el-concept .el-make-row,
+html[data-dir="peeky"] .el-make-cards .el-concept .el-make-row:hover {
+  padding-right: 58px;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-rivals-card.el-box {
+    padding: 16px;
+  }
+  html[data-dir="peeky"] .el-fold-bar,
+  html[data-dir="peeky"] .el-fold-bar:hover,
+  html[data-dir="peeky"] .el-fold.is-open .el-fold-bar,
+  html[data-dir="peeky"] .el-fold.is-open .el-fold-bar:hover {
+    padding: 16px;
+  }
+  html[data-dir="peeky"] .el-fold.is-open .el-fold-bar {
+    padding-bottom: 10px;
+  }
+  html[data-dir="peeky"] .el-fold-body,
+  html[data-dir="peeky"] .el-fold.is-open .el-fold-body {
+    padding: 0 6px 6px;
+  }
+  html[data-dir="peeky"] .el-fold-body .el-fitem {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+  html[data-dir="peeky"] .el-make-cards .el-make-row,
+  html[data-dir="peeky"] .el-make-cards .el-make-row:hover {
+    padding: 16px;
+  }
+  html[data-dir="peeky"] .el-make-cards .el-concept .el-make-row,
+  html[data-dir="peeky"] .el-make-cards .el-concept .el-make-row:hover {
+    padding-right: 48px;
+  }
+}
+
+/* Competitors, pointing: the segment grows a little taller, as before, and nothing else fades.
+   Pointing at a row grows its segment too. */
+html[data-dir="peeky"] .el-rivals-card .el-meter-seg {
+  transition: transform 180ms var(--el-ease);
+}
+html[data-dir="peeky"] .el-rivals-card .el-meter-seg:hover,
+html[data-dir="peeky"] .el-rivals-card .el-meter-seg:focus-visible {
+  transform: none;
+}
+html[data-dir="peeky"] .el-rivals-card .el-meter-seg.is-hot {
+  transform: scaleY(1.15);
+}
+/* Tighter: the fold bars keep 24px at the sides with 16px above and below; the concept cards
+   hold their picture 12px from the top, bottom and left, with 24px on the right */
+html[data-dir="peeky"] .el-fold-bar,
+html[data-dir="peeky"] .el-fold-bar:hover,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar:hover {
+  padding: 16px 24px;
+}
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar {
+  padding-bottom: 8px;
+}
+html[data-dir="peeky"] .el-fold-body,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-body {
+  padding-bottom: 6px;
+}
+html[data-dir="peeky"] .el-make-cards .el-make-row,
+html[data-dir="peeky"] .el-make-cards .el-make-row:hover {
+  padding: 12px 24px 12px 12px;
+}
+html[data-dir="peeky"] .el-make-cards .el-concept .el-make-row,
+html[data-dir="peeky"] .el-make-cards .el-concept .el-make-row:hover {
+  padding-right: 58px;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-fold-bar,
+  html[data-dir="peeky"] .el-fold-bar:hover,
+  html[data-dir="peeky"] .el-fold.is-open .el-fold-bar,
+  html[data-dir="peeky"] .el-fold.is-open .el-fold-bar:hover {
+    padding: 14px 16px;
+  }
+  html[data-dir="peeky"] .el-fold.is-open .el-fold-bar {
+    padding-bottom: 8px;
+  }
+  html[data-dir="peeky"] .el-make-cards .el-make-row,
+  html[data-dir="peeky"] .el-make-cards .el-make-row:hover {
+    padding: 10px 16px 10px 10px;
+  }
+  html[data-dir="peeky"] .el-make-cards .el-concept .el-make-row,
+  html[data-dir="peeky"] .el-make-cards .el-concept .el-make-row:hover {
+    padding-right: 48px;
+  }
+}
+/* Pointing at a segment lights its row with the grey rectangle. A rival that is not listed takes
+   the peek's place in focus, and "Show all" steps aside until the pointer leaves the bar. */
+html[data-dir="peeky"] .el-rivals-card .el-list-row.is-hot {
+  background: var(--el-hover);
+}
+html[data-dir="peeky"] .el-rivals-card .el-peek.is-hot {
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html[data-dir="peeky"] .el-rivals-card .el-peek-foot {
+  transition: opacity 140ms ease;
+}
+html[data-dir="peeky"] .el-rivals-card .el-peekable:has(.el-peek.is-hot) .el-peek-foot {
+  opacity: 0;
+}
+/* An open fold's bar keeps its padding on hover too, so the findings under it never move */
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar:hover {
+  padding-bottom: 8px;
+}
+/* Open fold, evened out: the grey hover rectangle sits as far from the box's bottom as from its
+   sides, and the first finding sits as far under the fold's title as the findings sit from one
+   another (35px, text to text) */
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar:hover {
+  padding-bottom: 21px;
+}
+html[data-dir="peeky"] .el-fold-body,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-body {
+  padding-bottom: 12px;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-fold-body,
+  html[data-dir="peeky"] .el-fold.is-open .el-fold-body {
+    padding-bottom: 6px;
+  }
+}
+/* Folds: 8px from the icon to the title, and the open findings keep their text on that line */
+html[data-dir="peeky"] .el-fold-bar,
+html[data-dir="peeky"] .el-fold-bar:hover,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar,
+html[data-dir="peeky"] .el-fold.is-open .el-fold-bar:hover {
+  gap: 8px;
+}
+html[data-dir="peeky"] .el-fold-body .el-fitem {
+  column-gap: 8px;
+}
+@keyframes el-why-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+}
+
+/* ═══════════ The logotype and a roomier sidebar ═══════════ */
+
+/* "peeky" in Funnel Display SemiBold, tight, its x-height held to Inter's (see logo.tsx) */
+html[data-dir="peeky"] .el-wordmark {
+  display: inline-block;
+  font-family: var(--lt-funnel), var(--el-sans);
+  font-size: 21px;
+  font-weight: 600;
+  font-size-adjust: 0.546;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-logo,
+html[data-dir="peeky"] .el-logo:hover {
+  opacity: 1;
+  background: none;
+}
+
+/* The sidebar: 26px in from the left for the logo, the brand and every label; the grey boxes
+   16px in; the logo 28px from the top, with air before the brand switch and the sections */
+html[data-dir="peeky"] .el-side-top {
+  height: auto;
+  padding: 28px 16px 0 26px;
+}
+html[data-dir="peeky"] .el-side-switch {
+  padding: 24px 16px 20px;
+}
+html[data-dir="peeky"] .el-switch {
+  padding-left: 10px;
+}
+html[data-dir="peeky"] .el-side-scroll {
+  gap: 26px;
+  padding: 0 16px 32px;
+}
+html[data-dir="peeky"] .el-nav-item {
+  padding: 0 10px;
+}
+html[data-dir="peeky"] .el-side .el-group,
+html[data-dir="peeky"] .el-drawer-sheet .el-group {
+  padding-left: 10px;
+}
+
+/* The foot: whose workspace it is, its picture on the logos' line, the row the brand switch's round box */
+html[data-dir="peeky"] .el-side-foot {
+  padding: 8px 16px 16px;
+}
+html[data-dir="peeky"] .el-account-row {
+  height: 44px;
+  padding: 0 10px 0 8px;
+  font-weight: 500;
+  color: var(--el-ink);
+  cursor: pointer;
+}
+html[data-dir="peeky"] .el-account-row .el-avatar {
+  width: 28px;
+  height: 28px;
+}
+html[data-dir="peeky"] .el-account-row:hover,
+html[data-dir="peeky"] .el-account-row[aria-expanded="true"] {
+  background: var(--el-fill);
+}
+html[data-dir="peeky"] .el-account-name {
+  overflow: hidden;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-dir="peeky"] .el-side-foot .el-pop-icon {
+  color: var(--el-ink-3);
+}
+/* The list of rivals fades out above the foot instead of being cut */
+html[data-dir="peeky"] .el-side-scroll {
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 28px);
+  mask-image: linear-gradient(to top, transparent, #000 28px);
+}
+
+/* On or off: a small track, grey then black, its knob sliding across */
+html[data-dir="peeky"] .el-toggle {
+  position: relative;
+  width: 30px;
+  height: 18px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--el-fill-3);
+  transition: background-color 200ms var(--el-ease);
+}
+html[data-dir="peeky"] .el-toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+  transition: translate 200ms var(--el-ease), background-color 200ms var(--el-ease);
+}
+html[data-dir="peeky"] [aria-checked="true"] > .el-toggle {
+  background: var(--el-black);
+}
+html[data-dir="peeky"] [aria-checked="true"] > .el-toggle::after {
+  translate: 12px 0;
+  background: var(--el-on-black);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-dir="peeky"] .el-toggle,
+  html[data-dir="peeky"] .el-toggle::after {
+    transition: none;
+  }
+}
+
+/* Light to dark and back is one short crossfade of the whole page (lib/theme.ts) */
+html.is-theming *:not(.el-toggle),
+html.is-theming *:not(.el-toggle)::before,
+html.is-theming *:not(.el-toggle)::after {
+  transition: none !important;
+}
+html.is-theming::view-transition-old(root),
+html.is-theming::view-transition-new(root) {
+  animation-duration: 240ms;
+}
+
+/* Phone: the logotype in the top bar a size down; the drawer keeps the sidebar's spacing */
+html[data-dir="peeky"] .el-top-logo .el-wordmark {
+  font-size: 19px;
+}
+html[data-dir="peeky"] .el-drawer-sheet .el-side-top {
+  display: flex;
+  align-items: center;
+  padding: 20px 12px 0 26px;
+}
+
+/* ───────── Fact cards: separate white cards in a row, a grey label over a value (parts.tsx) ───────── */
+
+/* ───────── Swatches: bold grounds, each with its own ink ───────── */
+/* Each ground reads with the ink beside it; a sticker's outline is its ground mixed toward white. */
+html[data-dir="peeky"] {
+  --el-sw-ink: #131313;
+  --el-sw-paper: #f5f4ef;
+  --el-sw-orchid: #f4abef;
+  --el-sw-blue: #2c3dfc;
+  --el-sw-khaki: #bdb59d;
+  --el-sw-forest: #113d2e;
+  --el-sw-mint-ink: #a9eac8;
+  --el-sw-orange: #ff6e30;
+  --el-sw-ochre: #b2974f;
+  --el-sw-sage: #9fb380;
+  --el-sw-navy: #0c0f59;
+  --el-sw-ice: #d1e7ff;
+  --el-sw-mint: #c6f7c1;
+  --el-sw-violet: #9874fd;
+  --el-sw-peri: #dbe5ff;
+  --el-sw-peri-ink: #13236e;
+  --el-sw-lemon: #f3f86e;
+  --el-sw-wine: #4c1121;
+  --el-sw-wine-ink: #ffa9cb;
+  --el-sw-lime: #daf356;
+  --el-sw-tomato: #ff5436;
+  --el-sw-cyan: #27e8ee;
+  --el-sw-green: #3bd03e;
+  --el-sw-sky: #ace0fd;
+  --el-sw-raspberry: #a5174f;
+  --el-sw-raspberry-ink: #f8dce7;
+}

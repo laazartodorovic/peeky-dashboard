@@ -1,0 +1,190 @@
+/*
+  The formats' tiles on the Formats page (see formats-thumbs.tsx): a 9:16 tile the ad fills, the
+  kind in its top corner, the name on a frosted bar at its foot when the tile is pointed at. The
+  tile is a size container, so an ad covers it (width or height times the ad's own proportion,
+  --r, whichever is more) or sits whole in its middle (whichever is less), never stretched.
+*/
+
+html[data-dir="peeky"] .el-ft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html[data-dir="peeky"] .el-ft-item {
+  display: flex;
+  min-width: 0;
+}
+html[data-dir="peeky"] .el-ft-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border-radius: 18px;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The tile: the ad fills it; a hairline keeps a white ad's edge */
+html[data-dir="peeky"] .el-ft-tile-ground {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 18px;
+  background: #2b2b2e;
+  container-type: size;
+}
+html[data-dir="peeky"] .el-ft-tile-ground::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0.5px rgb(var(--el-hair) / 0.16);
+}
+/* An ad as large as it takes to cover the tile, centred */
+html[data-dir="peeky"] .el-ft-cover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 100cqh * var(--r, 0.8));
+  height: auto;
+  max-width: none;
+  border-radius: 0;
+  background: none;
+  translate: -50% -50%;
+}
+html[data-dir="peeky"] .el-ft-cover-ad {
+  transition: scale 520ms var(--el-ease);
+}
+html[data-dir="peeky"] .el-ft-tile:hover .el-ft-cover-ad {
+  scale: 1.04;
+}
+/* A wider ad: whole in the middle, over its own picture blurred */
+html[data-dir="peeky"] .el-ft-blur-ground {
+  scale: 1.35;
+  filter: blur(18px) saturate(1.35) brightness(0.92);
+}
+html[data-dir="peeky"] .el-ft-blur-slot {
+  position: absolute;
+  inset: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+html[data-dir="peeky"] .el-ft-fit {
+  width: min(100cqw, 100cqh * var(--r, 0.8));
+  height: auto;
+  max-width: none;
+  max-height: none;
+}
+html[data-dir="peeky"] .el-ft-tile:hover .el-ft-fit {
+  transform: translateY(-3px);
+}
+
+/* The kind, always in the top corner: a picture, a play button, or both, on a small dark frosted pill */
+html[data-dir="peeky"] .el-ft-kind {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  height: 24px;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  background: rgba(20, 20, 22, 0.42);
+  padding: 0 6px;
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+html[data-dir="peeky"] .el-ft-kind-icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+/* The name: a frosted bar at the tile's foot, when it is pointed at or has the keyboard (always on a touch screen) */
+html[data-dir="peeky"] .el-ft-over {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  z-index: 3;
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  border-radius: 12px;
+  background: var(--el-glass);
+  padding: 8px 12px;
+  opacity: 0;
+  translate: 0 6px;
+  backdrop-filter: blur(14px) saturate(1.4);
+  transition:
+    opacity 180ms ease,
+    translate 220ms var(--el-ease);
+}
+html[data-dir="peeky"] .el-ft-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-ft-tile:hover .el-ft-over,
+html[data-dir="peeky"] .el-ft-tile:focus-visible .el-ft-over {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (hover: none) {
+  html[data-dir="peeky"] .el-ft-over {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* A phone: two to a row; one row peeks out, so the third peeking tile stays hidden */
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-ft-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  html[data-dir="peeky"] .el-ft-grid .el-peek ~ .el-peek ~ .el-peek {
+    display: none;
+  }
+  html[data-dir="peeky"] .el-ft-tile,
+  html[data-dir="peeky"] .el-ft-tile-ground {
+    border-radius: 14px;
+  }
+  html[data-dir="peeky"] .el-ft-blur-slot {
+    inset: 10px;
+  }
+  html[data-dir="peeky"] .el-ft-over {
+    right: 6px;
+    bottom: 6px;
+    left: 6px;
+    min-height: 32px;
+    border-radius: 10px;
+    padding: 7px 10px;
+  }
+  html[data-dir="peeky"] .el-ft-name {
+    font-size: 12.5px;
+    line-height: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-dir="peeky"] .el-ft-over,
+  html[data-dir="peeky"] .el-ft-cover-ad {
+    transition: none;
+  }
+}

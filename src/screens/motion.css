@@ -1,0 +1,173 @@
+/*
+  The motion, for every page but the competitor page, which has its own in competitor-page.css.
+  One family: --el-ease-out, about 300ms for what comes in, gaps that shrink through a group, and a page in place
+  within half a second; its last stickers and the overview's bar take a little longer. Only opacity, transform,
+  scale and clip-path move. Each plays once, when the thing is first on the page; nothing waits for a scroll.
+  The animations fill backwards only, so once one is over its element is plain again and a menu or a sticker can
+  lie over its neighbours. Every rule sits inside no-preference, so with reduced motion the page is simply there.
+  The names all start with --mo-: --d is the deep colour of a sticker and of the key's squares.
+*/
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A page comes in from the top down, section by section; a section that is a list of cards sends its cards instead */
+  html[data-dir="peeky"] .el-page:not(.el-cv) > :not(dialog, .el-formats, .el-scripts, .mn, .el-bv),
+  html[data-dir="peeky"] :is(.el-bv > .el-bk-head, .el-bv > .el-bb-lines, .el-formats .el-fm-filters, .el-formats .el-fm-label, .el-scripts > .el-sec-head, .mn > .el-sec-head) {
+    animation: el-mo-in 320ms var(--el-ease-out) var(--mo-wait, 0ms) backwards;
+  }
+  html[data-dir="peeky"] :is(.el-page:not(.el-cv) > :nth-child(2), .el-formats .el-fm-filters, .el-scripts > .el-sec-head) {
+    --mo-wait: 50ms;
+  }
+  html[data-dir="peeky"] :is(.el-page:not(.el-cv) > :nth-child(3), .el-formats .el-fm-label) {
+    --mo-wait: 90ms;
+  }
+  html[data-dir="peeky"] :is(.el-page:not(.el-cv) > :nth-child(4), .el-bv > .el-bb-lines) {
+    --mo-wait: 120ms;
+  }
+  html[data-dir="peeky"] .el-page:not(.el-cv) > :nth-child(n + 5) {
+    --mo-wait: 140ms;
+  }
+
+  /* The heading's coloured phrases come in with their sentence, the next one close behind, so it is never read with holes in it */
+  html[data-dir="peeky"] .el-act {
+    --mo-rise: 0px;
+    animation: el-mo-in 280ms var(--el-ease-out) calc(40ms + var(--i, 0) * 30ms) backwards;
+  }
+
+  /* Formats, concepts and Make next: the cards as one wave. What Show all brings in runs the same wave, a row at a time */
+  html[data-dir="peeky"] :is(.el-ft-grid, .el-make-cards) > li {
+    --mo-rise: 14px;
+    --mo-wait: 90ms;
+    animation: el-mo-in 360ms var(--el-ease-out) var(--mo-wait) backwards;
+  }
+  html[data-dir="peeky"] :is(.el-ft-grid, .el-make-cards) > li:nth-child(2) {
+    --mo-wait: 130ms;
+  }
+  html[data-dir="peeky"] :is(.el-ft-grid, .el-make-cards) > li:nth-child(3) {
+    --mo-wait: 165ms;
+  }
+  html[data-dir="peeky"] :is(.el-ft-grid, .el-make-cards) > li:nth-child(4) {
+    --mo-wait: 195ms;
+  }
+  html[data-dir="peeky"] :is(.el-ft-grid, .el-make-cards) > li:nth-child(5) {
+    --mo-wait: 220ms;
+  }
+  html[data-dir="peeky"] :is(.el-ft-grid, .el-make-cards) > li:nth-child(6) {
+    --mo-wait: 240ms;
+  }
+  html[data-dir="peeky"] .el-ft-grid > li:nth-child(3n + 7) {
+    --mo-wait: 0ms;
+  }
+  html[data-dir="peeky"] .el-ft-grid > li:nth-child(3n + 8) {
+    --mo-wait: 40ms;
+  }
+  html[data-dir="peeky"] .el-ft-grid > li:nth-child(3n + 9) {
+    --mo-wait: 75ms;
+  }
+
+  /* Overview: the bar of live ads draws from the leader on, and the rivals under it follow. The sixth is the one that
+     peeks out, already there when Show all brings in the rest */
+  html[data-dir="peeky"] .el-rivals-card .el-meter {
+    animation: el-mo-draw 640ms var(--el-ease-out) 180ms backwards;
+  }
+  html[data-dir="peeky"] .el-rivals-card .el-list > li:not(.el-peek, :nth-child(6)) {
+    --mo-rise: 6px;
+    --mo-wait: 160ms;
+    animation: el-mo-in 280ms var(--el-ease-out) var(--mo-wait) backwards;
+  }
+  html[data-dir="peeky"] .el-rivals-card .el-list > li:nth-child(2) {
+    --mo-wait: 195ms;
+  }
+  html[data-dir="peeky"] .el-rivals-card .el-list > li:nth-child(3) {
+    --mo-wait: 225ms;
+  }
+  html[data-dir="peeky"] .el-rivals-card .el-list > li:nth-child(4) {
+    --mo-wait: 250ms;
+  }
+  html[data-dir="peeky"] .el-rivals-card .el-list > li:nth-child(5) {
+    --mo-wait: 270ms;
+  }
+  html[data-dir="peeky"] .el-rivals-card .el-list > li:nth-child(7) {
+    --mo-wait: 0ms;
+  }
+  html[data-dir="peeky"] .el-rivals-card .el-list > li:nth-child(8) {
+    --mo-wait: 35ms;
+  }
+  html[data-dir="peeky"] .el-rivals-card .el-list > li:nth-child(9) {
+    --mo-wait: 65ms;
+  }
+  html[data-dir="peeky"] .el-rivals-card .el-list > li:nth-child(n + 10) {
+    --mo-wait: 90ms;
+  }
+  /* A fold's findings come down out of its bar */
+  html[data-dir="peeky"] .el-fold-body {
+    --mo-rise: -6px;
+    animation: el-mo-in 220ms var(--el-ease-out) backwards;
+  }
+
+  /* Stickers are stuck on, one after another: the brand's on its board from the left (--mo-at, how far across it lies), a format's on the ad */
+  html[data-dir="peeky"] .el-bb-item {
+    /* These are drawn from their top left corner, so this keeps them over their own middle */
+    --mo-shift: -9%;
+    animation: el-mo-stick 260ms var(--el-ease-out) calc(120ms + var(--mo-at, 0) * 4.5ms) backwards;
+  }
+  html[data-dir="peeky"] .el-fx-show .el-fx-sticker {
+    animation: el-mo-stick 260ms var(--el-ease-out) var(--mo-wait) backwards;
+  }
+  html[data-dir="peeky"] .el-fx-show .el-fx-sticker:nth-child(1) {
+    --mo-wait: 300ms;
+  }
+  html[data-dir="peeky"] .el-fx-show .el-fx-sticker:nth-child(2) {
+    --mo-wait: 350ms;
+  }
+  html[data-dir="peeky"] .el-fx-show .el-fx-sticker:nth-child(3) {
+    --mo-wait: 395ms;
+  }
+  html[data-dir="peeky"] .el-fx-show .el-fx-sticker:nth-child(4) {
+    --mo-wait: 440ms;
+  }
+  html[data-dir="peeky"] .el-fx-show .el-fx-sticker:nth-child(n + 5) {
+    --mo-wait: 480ms;
+  }
+
+  /* What is pressed gives a little */
+  html[data-dir="peeky"] :is(.el-btn, .el-fm-chip, .el-icon-btn, .el-switch) {
+    transition:
+      background-color 120ms ease,
+      color 120ms ease,
+      box-shadow 140ms ease,
+      opacity 140ms ease,
+      scale 140ms var(--el-ease-out);
+  }
+  html[data-dir="peeky"] :is(.el-btn, .el-fm-chip, .el-icon-btn, .el-switch):active {
+    scale: 0.97;
+  }
+  html[data-dir="peeky"] :is(.el-make-cards .mn-row, .el-ft-tile) {
+    transition:
+      box-shadow 160ms ease,
+      scale 160ms var(--el-ease-out);
+  }
+  html[data-dir="peeky"] :is(.el-make-cards .mn-row, .el-ft-tile):active {
+    scale: 0.985;
+  }
+}
+
+@keyframes el-mo-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--mo-rise, 10px));
+  }
+}
+@keyframes el-mo-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes el-mo-stick {
+  from {
+    opacity: 0;
+    transform: translate(var(--mo-shift, 0), var(--mo-shift, 0)) scale(1.18);
+  }
+}

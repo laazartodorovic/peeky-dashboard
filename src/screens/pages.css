@@ -1,0 +1,238 @@
+/* Formats and Concepts in the overview's style (see formats.tsx, concepts.tsx; Brand is in brand.css).
+   The overview's vocabulary: white boxes with a 0.5px very light ring and a tiny shadow, 24px inside,
+   independent boxes 8px apart, grey pills, a grey hover rectangle 12px past a row's text, stats as a
+   grey label over a 26px number. No separators, nothing nested in a ringed box. */
+
+/* ═══════════ Summary box (Formats and Concepts) ═══════════
+   Like the overview's competitors box: three numbers, then a bar. */
+
+/* ═══════════ Formats ═══════════
+   Three filters of one kind under the heading (Tier, Platform, Funnel); each tier is a group under
+   its label (a dot, or a star for the top tier, then the name and count, all alike), and each
+   format its own white box like the overview's Make next cards (see make-next.css). */
+html[data-dir="peeky"] .el-fm {
+  gap: 14px;
+}
+/* The filters belong to the heading: right under the sentence, the list a step further down */
+html[data-dir="peeky"] .el-fm-head {
+  gap: 22px;
+}
+html[data-dir="peeky"] .el-fm-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+html[data-dir="peeky"] .el-fm-chip {
+  display: inline-flex;
+  height: 30px;
+  align-items: center;
+  gap: 7px;
+  border-radius: 999px;
+  background: var(--el-fill);
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--el-ink-2);
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+html[data-dir="peeky"] .el-fm-chip:hover {
+  background: var(--el-fill-2);
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-fm-chip.is-on {
+  background: var(--el-black);
+  color: var(--el-on-black);
+}
+html[data-dir="peeky"] .el-fm-filter {
+  max-width: 220px;
+  gap: 6px;
+  padding: 0 10px 0 13px;
+}
+html[data-dir="peeky"] .el-fm-filter-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--el-ink-4);
+  transition: transform 160ms ease;
+}
+html[data-dir="peeky"] .el-fm-filter[aria-expanded="true"] .el-fm-filter-caret {
+  transform: rotate(180deg);
+}
+html[data-dir="peeky"] .el-fm-filter.is-on .el-fm-filter-caret {
+  color: color-mix(in srgb, var(--el-on-black) 60%, transparent);
+}
+html[data-dir="peeky"] .el-fm-filter .el-fm-star,
+html[data-dir="peeky"] .el-fm-filter .el-legend-dot {
+  flex: none;
+}
+html[data-dir="peeky"] .el-fm-pop-count {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--el-ink-4);
+}
+html[data-dir="peeky"] .el-fm-filters .el-pop .el-pop-item {
+  gap: 8px;
+}
+html[data-dir="peeky"] .el-fm-filters .el-pop .el-fm-star {
+  width: 13px;
+  height: 13px;
+}
+html[data-dir="peeky"] .el-fm-clear {
+  height: 30px;
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--el-ink-3);
+  transition: color 120ms ease;
+}
+html[data-dir="peeky"] .el-fm-clear:hover {
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-fm-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+html[data-dir="peeky"] .el-fm-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-margin-top: 24px;
+}
+/* A tier label sits a step under the page sentence: card-title size, with its count in grey */
+html[data-dir="peeky"] .el-fm-label {
+  display: inline-flex;
+  width: max-content;
+  min-height: 28px;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-fm-label .el-count {
+  font-size: 15px;
+  line-height: 22px;
+}
+html[data-dir="peeky"] .el-fm-star {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--el-o400);
+}
+/* The formats' thumbnails are drawn in formats-thumbs.css. Shared here: */
+/* The ad: cut out of its screenshot, its own corners, a hairline and a soft shadow; it lifts a little when pointed at */
+html[data-dir="peeky"] .el-asset {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--el-fill);
+}
+html[data-dir="peeky"] .el-asset img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+html[data-dir="peeky"] .el-asset img.is-cut {
+  position: absolute;
+  max-width: none;
+}
+html[data-dir="peeky"] .el-fm-asset {
+  flex: none;
+  transition: transform 320ms var(--el-ease);
+}
+/* A long tier: the next row peeks out, its thumbnails' tops under "Show all" */
+html[data-dir="peeky"] .el-fm .el-peekable.is-collapsed .el-peek-foot {
+  margin-top: -40px;
+}
+html[data-dir="peeky"] .el-fm .el-peekable.is-collapsed .el-peek-foot.is-plain,
+html[data-dir="peeky"] .el-fm .el-peekable:not(.is-collapsed) .el-peek-foot {
+  margin-top: 20px;
+}
+html[data-dir="peeky"] .el-fm .el-peekable .el-peek {
+  height: 110px;
+  overflow: hidden;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-fm .el-peekable .el-peek {
+    height: 90px;
+  }
+}
+
+/* ═══════════ Concepts ═══════════ */
+html[data-dir="peeky"] .el-cc-fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+html[data-dir="peeky"] .el-cc-fact-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--el-ink-3);
+}
+/* Effort: the filled bars green when it is easy, amber in between, orange when it is heavy */
+html[data-dir="peeky"] .el-cc-effort rect,
+html[data-dir="peeky"] .el-cc-funnel rect {
+  fill: var(--el-ink-5, rgb(var(--el-hair) / 0.16));
+}
+html[data-dir="peeky"] .el-cc-effort.is-1 rect.is-on {
+  fill: var(--el-emerald);
+}
+html[data-dir="peeky"] .el-cc-effort.is-2 rect.is-on {
+  fill: var(--el-amber);
+}
+html[data-dir="peeky"] .el-cc-effort.is-3 rect.is-on {
+  fill: var(--el-o400);
+}
+html[data-dir="peeky"] .el-cc-funnel rect.is-on {
+  fill: var(--el-teal);
+}
+
+
+
+/* Formats and Concepts share one rhythm, so the filters stay put from one page to the other:
+   the sentence, 32px, the filter pills, 20px, the first group or the list; groups 48px apart */
+html[data-dir="peeky"] .el-formats-page {
+  gap: 32px;
+}
+html[data-dir="peeky"] .el-formats-page .el-fm {
+  gap: 20px;
+}
+html[data-dir="peeky"] .el-concepts-page {
+  gap: 20px;
+}
+html[data-dir="peeky"] .el-concepts-page .el-fm-head {
+  gap: 32px;
+}
+html[data-dir="peeky"] :is(.el-formats-page, .el-concepts-page) .el-fm-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+/* Each filter a 28px grey pill, as wide as its word: 12px in, 4px to the caret, 10px out */
+html[data-dir="peeky"] :is(.el-formats-page, .el-concepts-page) .el-fm-filter {
+  width: auto;
+  max-width: none;
+  height: 28px;
+  gap: 4px;
+  padding: 0 10px 0 12px;
+  font-size: 13px;
+}
+html[data-dir="peeky"] :is(.el-formats-page, .el-concepts-page) .el-fm-filter .el-fm-filter-caret {
+  width: 15px;
+  height: 15px;
+}
+html[data-dir="peeky"] .el-formats-page .el-fm-clear {
+  height: 28px;
+  font-size: 13px;
+}

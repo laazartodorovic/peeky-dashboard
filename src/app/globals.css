@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* The stickers' face; its licence sits beside the file */
+@font-face {
+  font-family: "Allo";
+  src: url("/fonts/allo/Allo-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  * {
+    border-color: var(--el-line);
+  }
+  html {
+    font-family: var(--font-sans);
+    color-scheme: light;
+    background: var(--el-bg);
+    scroll-behavior: smooth;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  body {
+    background: var(--el-bg);
+    color: var(--el-ink);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 460;
+    letter-spacing: -0.09px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label:has(select) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--el-ink);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

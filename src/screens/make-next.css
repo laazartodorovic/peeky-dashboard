@@ -1,0 +1,103 @@
+/*
+  Make next (see make-next.tsx), also the cards on the Concepts page. The text sits on
+  the middle of the box, beside the square picture; the kind sits on dark frosted discs in the
+  picture's top left corner.
+*/
+html[data-dir="peeky"] .el-make-cards .mn-row,
+html[data-dir="peeky"] .el-make-cards .mn-row:hover {
+  align-items: center;
+  padding-right: 12px;
+}
+html[data-dir="peeky"] .mn-row .el-make-text {
+  min-width: 0;
+  flex: 1;
+}
+html[data-dir="peeky"] .mn-row .el-make-head {
+  display: flex;
+  width: 100%;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+}
+/* Type: the title a step over card-title size (16px), the hook a step under it in grey, up to three lines so it fills the square picture's height */
+html[data-dir="peeky"] .mn-row .el-make-title {
+  min-width: 0;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.005em;
+}
+/* The picture holds the marks that sit on it */
+html[data-dir="peeky"] .mn-thumb {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-self: stretch;
+}
+html[data-dir="peeky"] .mn-pic {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+}
+html[data-dir="peeky"] .mn-pic-icon {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+/* The kind: in the picture's top left corner, each kind on its own dark frosted disc */
+html[data-dir="peeky"] .mn-pic-frost {
+  top: 8px;
+  left: 8px;
+  gap: 6px;
+}
+html[data-dir="peeky"] .mn-pic-disc {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(20, 20, 22, 0.42);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+html[data-dir="peeky"] .mn-pic-disc .mn-pic-icon {
+  width: 14px;
+  height: 14px;
+}
+html[data-dir="peeky"] .mn-row .el-make-desc {
+  margin-top: 6px;
+  padding-right: 12px;
+  font-size: 14px;
+  line-height: 21px;
+  text-wrap: pretty;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-make-cards .mn-row,
+  html[data-dir="peeky"] .el-make-cards .mn-row:hover {
+    padding-right: 16px;
+  }
+  html[data-dir="peeky"] .mn-row .el-make-head {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  html[data-dir="peeky"] .mn-row .el-make-desc {
+    margin-top: 6px;
+    padding-right: 0;
+  }
+}
+
+/* The picture runs the full height of its card, so the box is as tall as its picture */
+html[data-dir="peeky"] .el-make-cards .mn-row .el-make-thumb {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  min-height: 116px;
+  align-self: center;
+}
+html[data-dir="peeky"] .el-make-cards .mn-row .el-make-thumb img {
+  position: absolute;
+  inset: 0;
+}

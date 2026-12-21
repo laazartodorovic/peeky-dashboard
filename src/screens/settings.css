@@ -1,0 +1,198 @@
+/* Settings (settings.tsx): the profile in a box, then the theme as three drawings of Peeky */
+
+html[data-dir="peeky"] .el-st {
+  gap: 56px;
+}
+html[data-dir="peeky"] .el-st-title {
+  margin: 0;
+  font-family: var(--lt-funnel), var(--el-sans);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.028em;
+  color: var(--el-ink);
+}
+
+/* The profile: the picture, then the name in its field */
+html[data-dir="peeky"] .el-st-profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+html[data-dir="peeky"] .el-st-avatar {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  font-size: 28px;
+  font-weight: 500;
+}
+html[data-dir="peeky"] .el-st-name {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+html[data-dir="peeky"] .el-st-label {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-st-input {
+  width: 100%;
+  height: 40px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--el-input);
+  padding: 0 14px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--el-ink);
+  box-shadow: 0 0 0 1px rgb(var(--el-hair) / 0.14);
+  transition: box-shadow 120ms ease;
+}
+html[data-dir="peeky"] .el-st-input:hover {
+  box-shadow: 0 0 0 1px rgb(var(--el-hair) / 0.26);
+}
+/* In use: only its stroke darkens */
+html[data-dir="peeky"] .el-app .el-st-input:focus,
+html[data-dir="peeky"] .el-app .el-st-input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px rgb(var(--el-hair) / 0.5);
+}
+
+/* The theme: three drawings straight on the page; the one in use has a dark stroke and a tick */
+html[data-dir="peeky"] .el-st-themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+html[data-dir="peeky"] .el-st-theme {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px;
+  align-items: start;
+  gap: 12px 8px;
+  cursor: pointer;
+}
+html[data-dir="peeky"] .el-st-pic {
+  position: relative;
+  grid-column: 1 / -1;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: 14px;
+}
+html[data-dir="peeky"] .el-st-pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(var(--el-hair) / 0.14);
+  transition: box-shadow 140ms ease;
+}
+html[data-dir="peeky"] .el-st-theme:hover .el-st-pic::after {
+  box-shadow: inset 0 0 0 1px rgb(var(--el-hair) / 0.32);
+}
+html[data-dir="peeky"] .el-st-theme.is-on .el-st-pic::after {
+  box-shadow: inset 0 0 0 2px var(--el-black);
+}
+html[data-dir="peeky"] .el-st-theme:has(:focus-visible) .el-st-pic {
+  outline: 2px solid var(--el-black);
+  outline-offset: 3px;
+}
+html[data-dir="peeky"] .el-st-mini {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Both in one: the dark drawing over the light one, cut along a slope */
+html[data-dir="peeky"] .el-st-mini + .el-st-mini {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%);
+}
+html[data-dir="peeky"] .el-st-mini.is-light {
+  --m-page: #ffffff;
+  --m-box: #ffffff;
+  --m-ring: #e9e9ea;
+  --m-ink: #1b1b1b;
+  --m-line: #d5d5d8;
+  --m-fill: #f1f1f1;
+  --m-c0: #2c3dfc;
+  --m-c1: #3f9d52;
+  --m-c2: #9874fd;
+  --m-c3: #0c0f59;
+  --m-c4: #159aa3;
+}
+html[data-dir="peeky"] .el-st-mini.is-dark {
+  --m-page: #000000;
+  --m-box: #171717;
+  --m-ring: #262626;
+  --m-ink: #f2f2f3;
+  --m-line: #4a4a4a;
+  --m-fill: #2a2a2a;
+  --m-c0: #5b79f7;
+  --m-c1: #c6f7c1;
+  --m-c2: #9874fd;
+  --m-c3: #27e8ee;
+  --m-c4: #499170;
+}
+html[data-dir="peeky"] .el-st-mini .is-page { fill: var(--m-page); }
+html[data-dir="peeky"] .el-st-mini .is-box { fill: var(--m-box); stroke: var(--m-ring); }
+html[data-dir="peeky"] .el-st-mini .is-ink { fill: var(--m-ink); }
+html[data-dir="peeky"] .el-st-mini .is-line { fill: var(--m-line); }
+html[data-dir="peeky"] .el-st-mini .is-fill { fill: var(--m-fill); }
+html[data-dir="peeky"] .el-st-mini .is-c0 { fill: var(--m-c0); }
+html[data-dir="peeky"] .el-st-mini .is-c1 { fill: var(--m-c1); }
+html[data-dir="peeky"] .el-st-mini .is-c2 { fill: var(--m-c2); }
+html[data-dir="peeky"] .el-st-mini .is-c3 { fill: var(--m-c3); }
+html[data-dir="peeky"] .el-st-mini .is-c4 { fill: var(--m-c4); }
+html[data-dir="peeky"] .el-st-theme-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding-left: 2px;
+}
+html[data-dir="peeky"] .el-st-theme-name {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--el-ink);
+}
+html[data-dir="peeky"] .el-st-theme-says {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--el-ink-3);
+}
+html[data-dir="peeky"] .el-st-tick {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  margin-top: 1px;
+  border-radius: 999px;
+  background: var(--el-black);
+  color: var(--el-on-black);
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 140ms ease, scale 180ms var(--el-ease);
+}
+html[data-dir="peeky"] .el-st-theme.is-on .el-st-tick {
+  opacity: 1;
+  scale: 1;
+}
+html[data-dir="peeky"] .el-st-tick svg {
+  width: 10px;
+  height: 10px;
+}
+@media (max-width: 640px) {
+  html[data-dir="peeky"] .el-st-themes {
+    gap: 10px;
+  }
+  html[data-dir="peeky"] .el-st-theme-says {
+    display: none;
+  }
+}

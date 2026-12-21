@@ -1,0 +1,167 @@
+/*
+  dark. Turned on from the profile menu or Settings (lib/theme.ts sets
+  html[data-theme]). The pages draw everything from tokens, so dark is the light theme turned
+  round: its white page and sidebar are pure black here, and whatever stands out from the page there
+  (a card, a field, a board) is a very dark grey, as far from black as the light greys are from white.
+  Ads, stickers, app icons and the swatch pairs keep their colours in both.
+*/
+
+html[data-dir="peeky"][data-theme="dark"] {
+  color-scheme: dark;
+  --el-bg: #000;
+  --el-side: #000;
+  --el-side-line: #262626;
+  --el-line: #262626;
+  --el-line-soft: #202020;
+  --el-btn-line: #303030;
+  --el-btn-line-hover: #474747;
+  --el-fill: rgb(255 255 255 / 0.09);
+  --el-fill-2: rgb(255 255 255 / 0.12);
+  --el-fill-3: rgb(255 255 255 / 0.18);
+  --el-hover: rgb(255 255 255 / 0.055);
+  --el-ink: #f7f7f8;
+  --el-ink-1: #ececee;
+  --el-ink-2: #c7c7cc;
+  --el-ink-3: #a1a1a9;
+  --el-ink-4: #86868e;
+  --el-black: #f2f2f3;
+  --el-hair: 255 255 255;
+  --el-hair-k: 255 255 255;
+  --el-shade: 0 0 0;
+  --el-shade-2: 0 0 0;
+  /* Grounds: a box on the page, a menu or dialog, a raised part (the open segment, a button in a box), a field */
+  --el-box: #121212;
+  --el-menu: #171717;
+  --el-lift: #333;
+  --el-input: #121212;
+  /* On the black button */
+  --el-on-black: #000;
+  --el-black-hover: #ffffff;
+  /* Fills and their hovers */
+  --el-fill-0: rgb(255 255 255 / 0.05);
+  --el-fill-hover: rgb(255 255 255 / 0.15);
+  --el-nav-hover: rgb(255 255 255 / 0.08);
+  --el-bar-hover: #555;
+  --el-chip: rgb(255 255 255 / 0.09);
+  --el-chip-hover: rgb(255 255 255 / 0.15);
+  --el-chip-soft: rgb(255 255 255 / 0.05);
+  /* The boards and the line the script runs down */
+  --el-board: #121212;
+  --el-stage: #121212;
+  --el-rail: #2a2a2a;
+  --el-rail-ring: #3a3a3a;
+  /* Over a picture, behind a dialog */
+  --el-glass: rgb(0 0 0 / 0.8);
+  --el-scrim: rgb(0 0 0 / 0.65);
+  /* Washes, each with its hover, and the inks that sit on them */
+  --el-w-green: oklch(27.5% 0.038 166);
+  --el-w-green-2: oklch(32% 0.05 164);
+  --el-w-blue: oklch(27.5% 0.035 240);
+  --el-w-blue-2: oklch(32% 0.045 240);
+  --el-blue-ink: oklch(86% 0.065 238);
+  --el-w-amber: oklch(28% 0.038 88);
+  --el-w-amber-2: oklch(32.5% 0.052 88);
+  --el-w-red: oklch(28% 0.07 22);
+  --el-w-red-2: oklch(33% 0.09 22);
+  --el-w-violet: oklch(28% 0.05 305);
+  --el-violet-ink: oklch(86% 0.075 306);
+  --el-w-who: oklch(28% 0.045 294);
+  --el-w-who-2: oklch(32.5% 0.058 294);
+  --el-w-made: oklch(30% 0.05 163);
+  --el-made-ink: oklch(87% 0.1 163);
+  --el-made-ink-2: oklch(80% 0.13 163);
+  --el-w-alert: var(--el-w-red);
+  --el-alert-ink: oklch(76% 0.145 22);
+  /* A shadow does not show on black: the card's own grey lifts it, and the line only sharpens its edge */
+  --el-ring-c: rgb(var(--el-hair) / 0.1);
+  --el-box-shadow: 0 0 0 0.5px var(--el-ring-c);
+  --el-box-shadow-hover: 0 0 0 0.5px rgb(var(--el-hair) / 0.22);
+  --el-pop-shadow: 0 0 0 1px rgb(var(--el-hair) / 0.1), 0 16px 40px -12px rgb(0 0 0 / 0.8);
+  /* Cream, and what is written on it */
+  --el-o50: oklch(27% 0.032 66);
+  --el-o100: oklch(32% 0.05 64);
+  --el-o300: oklch(62% 0.11 62);
+  --el-o950: oklch(88% 0.07 72);
+  --el-green-ink: oklch(78% 0.13 165);
+  --el-spot: #171717;
+  /* The discs turn round as the key's squares do: a soft light disc, its tick, cross or dot in a deep shade of the
+     same hue, never white. The red is the one that goes full strength: any softer and it turns to salmon on black */
+  --el-disc-ok: oklch(79% 0.145 163);
+  --el-disc-no: oklch(66% 0.215 25);
+  --el-disc-offer: oklch(84% 0.135 86);
+  --el-disc-offer-say: var(--el-disc-offer);
+  --el-disc-who: oklch(77% 0.115 294);
+  --el-disc-off: var(--el-ink-3);
+  --el-disc-mark: color-mix(in oklab, currentColor 24%, #000);
+  --el-ok-bg: oklch(27.5% 0.038 166);
+  --el-ok-ink: oklch(87% 0.1 166);
+  /* Chart colours: the same cool palette in its bright and pale steps, each at least 3:1 on a dark card */
+  --el-c0: #5b79f7;
+  --el-c1: #c6f7c1;
+  --el-c2: #9874fd;
+  --el-c3: #27e8ee;
+  --el-c4: #499170;
+  --el-c5: #dbe5ff;
+  --el-c6: #1f9aa8;
+  --el-c7: #c4b2ff;
+  --el-c8: #3bd03e;
+  --el-c9: #ace0fd;
+  --el-tier-B: #5b79f7;
+  --el-tier-D: var(--el-disc-no);
+}
+
+/* The near-black swatch is a ground in the light theme (the hook's dot, a caption, an icon's square); on a dark
+   page it turns round, light with dark on it */
+html[data-dir="peeky"][data-theme="dark"] :is(.el-ct-step.is-hook .el-ct-dot, .el-kv-tl-step.is-hook .el-kv-tl-dot, .el-ks-qdisc, .el-ct-caption) {
+  background: var(--el-black);
+  color: var(--el-on-black);
+}
+/* Over the page, the sheet and the phone's drawer need their edge drawn too */
+html[data-dir="peeky"][data-theme="dark"] dialog.dir-sheet {
+  box-shadow: 0 0 0 1px rgb(var(--el-hair) / 0.1);
+}
+html[data-dir="peeky"][data-theme="dark"] .el-drawer-scrim {
+  background: var(--el-scrim);
+}
+html[data-dir="peeky"][data-theme="dark"] .el-drawer-sheet {
+  box-shadow: -1px 0 0 rgb(var(--el-hair) / 0.16);
+}
+/* The black app icons (TikTok, X, Threads) get the thin edge the white ones have in light */
+html[data-dir="peeky"][data-theme="dark"] .el-appicon.is-black {
+  box-shadow: inset 0 0 0 1px rgb(var(--el-hair) / 0.2);
+}
+/* Written on lemon, which stays lemon */
+html[data-dir="peeky"][data-theme="dark"] .el-kv-answer .el-ks .el-kv-cap {
+  color: var(--el-sw-ink);
+}
+html[data-dir="peeky"][data-theme="dark"] .el-kv-answer .el-ks .el-kv-cap .el-kv-pi {
+  color: color-mix(in srgb, var(--el-sw-ink) 66%, transparent);
+}
+/* Rewriting it, the text box and its two buttons wear the light theme's colours: light ones cannot be read on lemon */
+html[data-dir="peeky"][data-theme="dark"] .el-kv-cap .el-ed-open {
+  --el-hair: 63 64 68;
+  --el-hair-k: 0 0 0;
+  --el-ink: #000;
+  --el-ink-1: #1c1c1e;
+  --el-ink-2: #404042;
+  --el-ink-4: #64636a;
+  --el-input: #fff;
+  --el-fill: #f4f4f4;
+  --el-fill-2: #efefef;
+  --el-fill-hover: #ececec;
+  --el-black: #1b1b1b;
+  --el-black-hover: #000;
+  --el-on-black: #fff;
+}
+/* The tiers' washes */
+html[data-dir="peeky"][data-theme="dark"] .el-page.el-fx {
+  --el-fd2-wash-S: oklch(29% 0.045 70);
+  --el-fd2-wash-A: oklch(28.5% 0.035 180);
+  --el-fd2-wash-B: oklch(28.5% 0.04 238);
+  --el-fd2-wash-C: oklch(29% 0.04 92);
+  --el-fd2-wash-D: oklch(28.5% 0.045 18);
+}
+/* Icons drawn as a dark mark on a clear ground (GPTZero, AG1, OWYN) would vanish here: light turns to dark and back, the hue stays */
+html[data-dir="peeky"][data-theme="dark"] .el-fav-img img:is([src*="gptzero.me/logo.png"], [src*="drinkag1.com/icon.png"], [src*="liveowyn.com"]) {
+  filter: invert(1) hue-rotate(180deg);
+}
